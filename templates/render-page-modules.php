@@ -72,6 +72,9 @@ while (have_rows('page_modules')) : the_row();
     case 'breaker':
       get_template_part('template-parts/flex/layout', 'breaker'); break;
 
+    case 'lines_separator':
+      get_template_part('template-parts/flex/layout', 'lines-separator'); break;
+
     case 'code_editor':
       get_template_part('template-parts/flex/layout', 'code-editor'); break;
 
@@ -87,14 +90,68 @@ while (have_rows('page_modules')) : the_row();
     case 'home_desktop':
       get_template_part('template-parts/flex/layout', 'home-desktop'); break;
 
+    case 'introduction':
+      get_template_part('template-parts/flex/layout', 'introduction'); break;
+
+    case 'activities':
+      get_template_part('template-parts/flex/layout', 'activities'); break;
+
+    case 'short_workshops':
+      get_template_part('template-parts/flex/layout', 'short-workshops'); break;
+
+    case 'foundations_in_oil':
+      get_template_part('template-parts/flex/layout', 'foundations-in-oil'); break;
+
+    case 'chiaroscuro_light_control':
+      get_template_part('template-parts/flex/layout', 'chiaroscuro-light-control'); break;
+
+    case 'watercolor_layering_techniques':
+      get_template_part('template-parts/flex/layout', 'watercolor-layering-techniques'); break;
+
+    case 'life_drawing_anatomy':
+      get_template_part('template-parts/flex/layout', 'life-drawing-anatomy'); break;
+
+    case 'made_in_ratelier':
+      get_template_part('template-parts/flex/layout', 'made-in-ratelier'); break;
+
+    case 'paintings_collection':
+      get_template_part('template-parts/flex/layout', 'paintings-collection'); break;
+
+    case 'intro_to_workshop':
+      get_template_part('template-parts/flex/layout', 'intro-to-workshop'); break;
+
     case 'workshops':
       get_template_part('template-parts/flex/layout', 'workshops'); break;
 
     case 'open_atelier':
       get_template_part('template-parts/flex/layout', 'open-atelier'); break;
 
+    case 'the_process':
+      get_template_part('template-parts/flex/layout', 'the-process'); break;
+
+    case 'tiers':
+      get_template_part('template-parts/flex/layout', 'tiers'); break;
+
     case 'about':
       get_template_part('template-parts/flex/layout', 'about'); break;
+
+    case 'who_are_we':
+      get_template_part('template-parts/flex/layout', 'who-are-we'); break;
+
+    case 'about_us':
+      get_template_part('template-parts/flex/layout', 'about-us'); break;
+
+    case 'maxina':
+      get_template_part('template-parts/flex/layout', 'maxina'); break;
+
+    case 'max':
+      get_template_part('template-parts/flex/layout', 'max'); break;
+
+    case 'funny_image':
+      get_template_part('template-parts/flex/layout', 'funny-image'); break;
+
+    case 'ratelier_information':
+      get_template_part('template-parts/flex/layout', 'ratelier-information'); break;
 
     case 'sign_in':
       get_template_part('template-parts/flex/layout', 'sign-in'); break;
