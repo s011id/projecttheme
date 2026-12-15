@@ -52,7 +52,7 @@
 
 #site-navigation .main-menu li.current-menu-item > a::after,
 #site-navigation .main-menu li.current_page_item > a::after {
-  width: 2.75rem;
+  width: 57px;
 }
 
 #site-navigation .main-menu li:not(.current-menu-item):not(.current_page_item) > a:hover::after {
@@ -69,38 +69,34 @@
 
 @media (max-width: 767px) {
   #site-navigation {
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 100%;
-    pointer-events: none;
+    position: static;
+    width: auto;
+    pointer-events: auto;
   }
 
   #site-navigation.is-open {
-    position: fixed;
-    top: 0;
-    left: 0;
-    background: var(--theme-color-body);
-    border-bottom: 1px solid var(--theme-color-primary);
+    position: static;
+    background: transparent;
+    border-bottom: 0;
   }
 
   .menu-toggle {
-    display: flex;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     pointer-events: all;
     margin-left: auto;
-    align-items: center;
-    gap: 0.75rem;
     border: 0;
     background: transparent;
     color: var(--theme-color-primary);
     cursor: pointer;
-    padding: 0.5rem;
-    height: 50px;
-    width: 50px;
-    position: absolute;
-    top: 0.5rem;
-    right: 0.5rem;
-    z-index: 100;
+    padding: 0;
+    height: 30px;
+    width: 30px;
+    position: relative;
+    top: auto;
+    right: auto;
+    z-index: 1010;
   }
 
   .menu-toggle-label {
@@ -118,20 +114,22 @@
   .menu-toggle-icon {
     display: flex;
     flex-direction: column;
-    gap: 0.3rem;
-    width: 1.75rem;
+    justify-content: space-between;
+    width: 30px;
+    height: 22px;
   }
 
   .menu-toggle-icon span {
     display: block;
-    height: 2px;
+    height: 3px;
     width: 100%;
+    border-radius: 2px;
     background-color: currentColor;
     transition: transform 0.2s ease-in-out, opacity 0.2s ease-in-out;
   }
 
   .menu-toggle[aria-expanded="true"] .menu-toggle-icon span:nth-child(1) {
-    transform: translateY(0.5rem) rotate(45deg);
+    transform: translateY(9.5px) rotate(45deg);
   }
 
   .menu-toggle[aria-expanded="true"] .menu-toggle-icon span:nth-child(2) {
@@ -139,35 +137,72 @@
   }
 
   .menu-toggle[aria-expanded="true"] .menu-toggle-icon span:nth-child(3) {
-    transform: translateY(-0.5rem) rotate(-45deg);
+    transform: translateY(-9.5px) rotate(-45deg);
   }
 
+  /* Drop Down Landing Page Mobile (176:1068) */
   #site-navigation .main-menu-container {
+    position: fixed;
+    top: 0;
+    left: 0;
     width: 100%;
-    top: -20rem;
-    transition: top 0.3s ease-in-out;
-    position: relative;
-    pointer-events: all;
+    background-color: #ffffff;
+    box-sizing: border-box;
+    padding: 95px 32px 32px;
+    transform: translateY(-110%);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 0.25s ease-in-out, opacity 0.2s ease-in-out, visibility 0.25s ease-in-out;
+    z-index: 1005;
+    box-shadow: 0 12px 32px rgba(20, 20, 20, 0.08);
   }
 
   #site-navigation.is-open .main-menu-container {
-    padding: 2rem 0 4rem;
-    top: 0;
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: all;
   }
 
   #site-navigation .main-menu {
     flex-direction: column;
-    gap: 20;
-    padding-top: 1rem;
+    align-items: flex-end;
+    gap: 0;
+    padding: 0;
+    margin: 0;
+    width: 100%;
   }
 
   #site-navigation .main-menu li {
     width: 100%;
+    display: flex;
+    justify-content: flex-end;
   }
 
   #site-navigation .main-menu li a {
-    display: block;
-    padding: 0.75rem 0;
-    text-align: center;
+    display: inline-block;
+    font-family: var(--theme-font-inter);
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: -0.46px;
+    line-height: 1.5;
+    color: #141414;
+    padding: 10px 0;
+    text-align: right;
+    border-radius: 0;
+  }
+
+  #site-navigation .main-menu li > a::after {
+    bottom: 4px;
+    left: auto;
+    right: 0;
+    transform: none;
+    height: 2px;
+  }
+
+  #site-navigation .main-menu li.current-menu-item > a::after,
+  #site-navigation .main-menu li.current_page_item > a::after {
+    width: 47px;
   }
 }

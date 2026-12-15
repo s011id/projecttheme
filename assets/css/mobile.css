@@ -1,0 +1,1306 @@
+/*
+ * Responsive Mobile / Phone Layouts (< 768px, 390px Figma reference)
+ * Strictly scoped to @media (max-width: 767px) so desktop (>= 768px) stays unchanged.
+ *
+ * Figma references:
+ * - Main Website Structure Phone: 144:207
+ * - Landing Page Mobile: 163:944
+ * - Home Page Mobile: 149:1356
+ * - Workshops Mobile: 149:1365
+ * - Open Atelier Mobile: 163:886
+ * - About Mobile: 163:915
+ * - Login Mobile: 254:1466
+ * - Drop Down Landing Page Mobile: 176:1068
+ * - Menu bar when Scrolling Mobile: 176:1341
+ * - Footer Mobile: 163:429
+ * - Button Mobile: 53:432
+ */
+
+@media (max-width: 767px) {
+  html,
+  body,
+  #page {
+    overflow-x: clip;
+  }
+
+  .lines_separator--mobile-only {
+    display: block;
+  }
+
+  /* -------------------------------------------------------------------------
+   * Mobile Header, Hero Overlay & Dropdown Overrides (176:1341, 176:1068)
+   * ---------------------------------------------------------------------- */
+  body:has(#main > .main_pages_desktop) .site-header,
+  body:has(#main > .home_desktop) .site-header,
+  body:has(#main > .workshops) .site-header,
+  body:has(#main > .open_atelier) .site-header,
+  body:has(#main > .sign_in) .site-header,
+  body:has(#main > .about) .site-header {
+    box-sizing: border-box;
+    min-height: 95px;
+    padding: 25px 32px 19px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    border-bottom: 0;
+  }
+
+  body:has(#main > .main_pages_desktop) .site-header:not(.is-scrolled):not(.is-menu-open),
+  body:has(#main > .home_desktop) .site-header:not(.is-scrolled):not(.is-menu-open),
+  body:has(#main > .workshops) .site-header:not(.is-scrolled):not(.is-menu-open),
+  body:has(#main > .open_atelier) .site-header:not(.is-scrolled):not(.is-menu-open) {
+    background: transparent;
+    color: #ffffff;
+  }
+
+  body:has(#main > .about) .site-header,
+  body:has(#main > .sign_in) .site-header {
+    background: #ffffff;
+    color: #141414;
+  }
+
+  body:has(#main > .home_desktop) .menu-toggle,
+  body:has(#main > .workshops) .menu-toggle,
+  body:has(#main > .open_atelier) .menu-toggle,
+  body:has(#main > .main_pages_desktop) .menu-toggle {
+    position: relative;
+    top: auto;
+    right: auto;
+  }
+
+  /* Keep dropdown menu crisp black-on-white even on photo hero pages */
+  body:has(#main > .main_pages_desktop) #site-navigation.is-open,
+  body:has(#main > .home_desktop) #site-navigation.is-open,
+  body:has(#main > .workshops) #site-navigation.is-open,
+  body:has(#main > .open_atelier) #site-navigation.is-open {
+    background: transparent;
+  }
+
+  body:has(#main > .main_pages_desktop) #site-navigation .main-menu li a,
+  body:has(#main > .home_desktop) #site-navigation .main-menu li a,
+  body:has(#main > .workshops) #site-navigation .main-menu li a,
+  body:has(#main > .open_atelier) #site-navigation .main-menu li a {
+    filter: none;
+    color: #141414;
+  }
+
+  /* -------------------------------------------------------------------------
+   * Shared Button Mobile (53:432)
+   * ---------------------------------------------------------------------- */
+  .introduction__link,
+  .short-workshops__link,
+  .foundations-oil__link,
+  .chiaroscuro__link,
+  .watercolor__link,
+  .life-drawing__link,
+  .tiers__item-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 0;
+    border-radius: 11px;
+    color: #141414;
+    font-family: var(--theme-font-inter);
+    font-size: 20px;
+    font-weight: 700;
+    height: auto;
+    letter-spacing: -0.46px;
+    line-height: 1.5;
+    margin-top: 0;
+    min-width: 0;
+    padding: 12px 24px;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .short-workshops__link:link,
+  .short-workshops__link:visited,
+  .short-workshops__link:focus,
+  .foundations-oil__link:link,
+  .foundations-oil__link:visited,
+  .foundations-oil__link:focus,
+  .chiaroscuro__link:link,
+  .chiaroscuro__link:visited,
+  .chiaroscuro__link:focus,
+  .watercolor__link:link,
+  .watercolor__link:visited,
+  .watercolor__link:focus,
+  .life-drawing__link:link,
+  .life-drawing__link:visited,
+  .life-drawing__link:focus,
+  .tiers__item-link:link,
+  .tiers__item-link:visited,
+  .tiers__item-link:focus {
+    color: #141414;
+  }
+
+  .introduction__link:hover,
+  .introduction__link:focus-visible,
+  .short-workshops__link:hover,
+  .short-workshops__link:focus-visible,
+  .foundations-oil__link:hover,
+  .foundations-oil__link:focus-visible,
+  .chiaroscuro__link:hover,
+  .chiaroscuro__link:focus-visible,
+  .watercolor__link:hover,
+  .watercolor__link:focus-visible,
+  .life-drawing__link:hover,
+  .life-drawing__link:focus-visible,
+  .tiers__item-link:hover,
+  .tiers__item-link:focus-visible {
+    background: rgba(30, 30, 30, 0.15);
+    color: #141414;
+    text-decoration: none;
+  }
+
+  .introduction__link:active,
+  .short-workshops__link:active,
+  .foundations-oil__link:active,
+  .chiaroscuro__link:active,
+  .watercolor__link:active,
+  .life-drawing__link:active,
+  .tiers__item-link:active {
+    background: #141414;
+    color: #ffffff;
+  }
+
+  /* -------------------------------------------------------------------------
+   * Landing & Home Page Mobile (163:944, 149:1356)
+   * ---------------------------------------------------------------------- */
+  .main_pages_desktop,
+  .home_desktop,
+  .workshops,
+  .open_atelier {
+    height: 100vh;
+    height: 100svh;
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+
+  .main-pages-desktop__title {
+    font-family: var(--theme-font-bodonimoda);
+    font-size: clamp(3rem, 16.4vw, 4rem);
+    font-weight: 700;
+    letter-spacing: -1.472px;
+    line-height: 1.5;
+  }
+
+  .home-desktop__content,
+  .workshops__content,
+  .open-atelier__content {
+    padding: 120px 16px 48px;
+  }
+
+  .home-desktop__title,
+  .workshops__title,
+  .open-atelier__title {
+    font-family: var(--theme-font-bodonimoda);
+    font-size: clamp(2.5rem, 12.3vw, 3rem);
+    font-weight: 500;
+    letter-spacing: -1.104px;
+    line-height: 1.5;
+    max-width: 100%;
+    text-align: center;
+  }
+
+  /* Introduction Phone (149:1300) */
+  .introduction {
+    min-height: 0;
+    padding-block: 150px !important;
+  }
+
+  .introduction > .container-lg,
+  .introduction > .container,
+  .introduction > .container-fluid,
+  .introduction > .container-none {
+    padding-inline: 32px;
+  }
+
+  .introduction__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    text-align: center;
+  }
+
+  .introduction__text {
+    color: rgba(0, 0, 0, 0.8);
+    font-family: var(--theme-font-inter);
+    font-size: clamp(1.75rem, 9.2vw, 2.25rem);
+    font-weight: 500;
+    letter-spacing: -0.828px;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  /* Activities Phone (238:955) */
+  .activities {
+    padding-block: 150px !important;
+  }
+
+  .activities > .container-lg,
+  .activities > .container,
+  .activities > .container-fluid,
+  .activities > .container-none {
+    max-width: none;
+    padding: 0;
+  }
+
+  .activities__list {
+    max-width: none;
+    row-gap: 150px;
+  }
+
+  .activities__item,
+  .activities__item--reverse {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 32px;
+  }
+
+  .activities__image-wrap {
+    aspect-ratio: 1 / 1;
+    max-width: none;
+    width: 100%;
+  }
+
+  .activities__content {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    max-width: none;
+    padding-inline: 16px;
+    text-align: left;
+  }
+
+  .activities__title {
+    color: #141414;
+    font-family: var(--theme-font-bodonimoda);
+    font-size: 36px;
+    font-weight: 500;
+    letter-spacing: -0.828px;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  .activities__description {
+    color: #141414;
+    font-family: var(--theme-font-inter);
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: -0.46px;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  /* Short Workshops Phone (246:1578) */
+  .short_workshops {
+    padding-block: 150px !important;
+  }
+
+  .short_workshops > .container-lg,
+  .short_workshops > .container,
+  .short_workshops > .container-fluid,
+  .short_workshops > .container-none {
+    max-width: none;
+    padding: 0;
+  }
+
+  .short-workshops__list {
+    row-gap: 64px;
+  }
+
+  .short-workshops__item,
+  .short-workshops__item--image-left,
+  .short-workshops__item--centered {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+  }
+
+  .short-workshops__media,
+  .short-workshops__item--image-left .short-workshops__media,
+  .short-workshops__item--centered .short-workshops__media {
+    aspect-ratio: 390 / 260;
+    margin: 0;
+    max-width: none;
+    order: -1;
+    width: 100%;
+  }
+
+  .short-workshops__content,
+  .short-workshops__item--centered .short-workshops__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+    padding-inline: 16px;
+    text-align: center;
+    width: 100%;
+  }
+
+  .short-workshops__title,
+  .short-workshops__item--centered .short-workshops__title {
+    color: #000000;
+    font-family: var(--theme-font-bodonimoda);
+    font-size: 36px;
+    font-weight: 500;
+    letter-spacing: -0.828px;
+    line-height: 1.5;
+    margin: 0;
+    text-align: center;
+  }
+
+  .short-workshops__details,
+  .short-workshops__item--centered .short-workshops__details {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+    margin: 0;
+    max-width: none;
+    padding: 0;
+    text-align: center;
+    width: 100%;
+  }
+
+  .short-workshops__description,
+  .short-workshops__schedule {
+    color: rgba(0, 0, 0, 0.8);
+    font-family: var(--theme-font-inter);
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: -0.46px;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  /* MADE IN RATELIER (238:951) */
+  .made_in_ratelier {
+    min-height: 0;
+    padding-top: 150px !important;
+    padding-bottom: 75px !important;
+  }
+
+  .made_in_ratelier > .container-lg,
+  .made_in_ratelier > .container,
+  .made_in_ratelier > .container-fluid,
+  .made_in_ratelier > .container-none {
+    min-height: 0;
+    padding-inline: 16px;
+  }
+
+  .made-in-ratelier__title {
+    color: #000000;
+    font-family: var(--theme-font-bodonimoda);
+    font-size: clamp(3rem, 16.4vw, 4rem);
+    font-weight: 700;
+    letter-spacing: -1.472px;
+    line-height: 1.5;
+    white-space: normal;
+  }
+
+  /* Paintings collection Phone (246:1577) */
+  .paintings_collection {
+    padding-top: 75px !important;
+    padding-bottom: 150px !important;
+  }
+
+  .paintings_collection > .container-lg,
+  .paintings_collection > .container,
+  .paintings_collection > .container-fluid,
+  .paintings_collection > .container-none {
+    padding-inline: 0;
+  }
+
+  .paintings-collection__list {
+    row-gap: 200px;
+  }
+
+  .paintings-collection__item,
+  .paintings-collection__item--reverse {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    width: 100%;
+  }
+
+  .paintings-collection__artwork {
+    align-items: start;
+    column-gap: 8px;
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    row-gap: 0;
+    width: 100%;
+  }
+
+  .paintings-collection__item--reverse .paintings-collection__artwork {
+    grid-template-columns: minmax(0, 1fr) max-content;
+  }
+
+  .paintings-collection__title,
+  .paintings-collection__item--reverse .paintings-collection__title {
+    align-self: start;
+    color: #000000;
+    font-family: var(--theme-font-bodonimoda);
+    font-size: clamp(1.5rem, 8.8vw, 2.25rem);
+    font-weight: 500;
+    grid-column: 1;
+    grid-row: 1;
+    letter-spacing: -0.828px;
+    line-height: 1.15;
+    margin: 0;
+    overflow: visible;
+    padding-left: 4px;
+    text-transform: uppercase;
+    transform: rotate(180deg);
+    white-space: nowrap;
+    writing-mode: vertical-rl;
+  }
+
+  .paintings-collection__item--reverse .paintings-collection__title {
+    grid-column: 2;
+    grid-row: 1;
+    padding-left: 0;
+    padding-right: 4px;
+  }
+
+  .paintings-collection__image-block {
+    grid-column: 2;
+    grid-row: 1;
+    max-width: none;
+    min-width: 0;
+  }
+
+  .paintings-collection__item--reverse .paintings-collection__image-block {
+    grid-column: 1;
+    grid-row: 1;
+    max-width: none;
+  }
+
+  .paintings-collection__item--portrait .paintings-collection__image-block {
+    max-width: none;
+  }
+
+  .paintings-collection__metadata {
+    color: #000000;
+    font-family: var(--theme-font-inter);
+    margin-top: 32px;
+    padding-inline: 0;
+  }
+
+  .paintings-collection__item--reverse .paintings-collection__metadata {
+    text-align: right;
+  }
+
+  .paintings-collection__artist,
+  .paintings-collection__date {
+    color: #000000;
+    font-family: var(--theme-font-inter);
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: -0.46px;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  .paintings-collection__quote {
+    color: #000000;
+    font-family: var(--theme-font-inter);
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: -0.46px;
+    line-height: 1.5;
+    margin: 0;
+    max-width: 336px;
+    padding-left: 52px;
+    padding-right: 16px;
+    text-align: left;
+  }
+
+  .paintings-collection__item--reverse .paintings-collection__quote {
+    order: 0;
+    margin-left: auto;
+    padding-left: 16px;
+    padding-right: 52px;
+    text-align: right;
+  }
+
+  /* -------------------------------------------------------------------------
+   * Workshops Mobile (149:1365)
+   * ---------------------------------------------------------------------- */
+  .intro_to_workshop {
+    min-height: 0;
+    padding-block: 150px !important;
+  }
+
+  .intro_to_workshop > .container-lg,
+  .intro_to_workshop > .container,
+  .intro_to_workshop > .container-fluid,
+  .intro_to_workshop > .container-none {
+    min-height: 0;
+    padding: 0 16px;
+  }
+
+  .intro-to-workshop__quote {
+    color: #141414;
+    font-family: var(--theme-font-inter);
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: -0.552px;
+    line-height: 1.5;
+  }
+
+  .intro-to-workshop__attribution {
+    color: #141414;
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: -0.46px;
+    line-height: 1.5;
+    margin-top: 32px;
+    max-width: none;
+    text-align: right;
+  }
+
+  .intro-to-workshop__disclaimer {
+    color: #141414;
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: -0.46px;
+    line-height: 1.5;
+    margin-top: 32px;
+    max-width: none;
+    opacity: 0.45;
+    text-align: right;
+  }
+
+  /* Shared Workshop Section Rules on Mobile */
+  .foundations_in_oil,
+  .chiaroscuro_light_control,
+  .watercolor_layering_techniques,
+  .life_drawing_anatomy {
+    padding-block: 150px !important;
+  }
+
+  .foundations_in_oil > .container-lg,
+  .foundations_in_oil > .container,
+  .foundations_in_oil > .container-fluid,
+  .foundations_in_oil > .container-none,
+  .chiaroscuro_light_control > .container-lg,
+  .chiaroscuro_light_control > .container,
+  .chiaroscuro_light_control > .container-fluid,
+  .chiaroscuro_light_control > .container-none,
+  .watercolor_layering_techniques > .container-lg,
+  .watercolor_layering_techniques > .container,
+  .watercolor_layering_techniques > .container-fluid,
+  .watercolor_layering_techniques > .container-none,
+  .life_drawing_anatomy > .container-lg,
+  .life_drawing_anatomy > .container,
+  .life_drawing_anatomy > .container-fluid,
+  .life_drawing_anatomy > .container-none {
+    max-width: none;
+    padding: 0;
+  }
+
+  .foundations-oil__title,
+  .chiaroscuro__title,
+  .watercolor__title,
+  .life-drawing__title {
+    color: #000000;
+    font-family: var(--theme-font-bodonimoda);
+    font-size: clamp(2.75rem, 15.5vw, 4rem);
+    font-weight: 700;
+    letter-spacing: -1.472px;
+    line-height: 1.35;
+    margin: 0;
+    max-width: none;
+    padding-inline: 16px;
+    width: 100%;
+  }
+
+  .foundations-oil__title,
+  .watercolor__title {
+    text-align: right;
+  }
+
+  .chiaroscuro__title,
+  .life-drawing__title {
+    text-align: left;
+  }
+
+  .foundations-oil__title {
+    margin-bottom: 32px;
+  }
+
+  .foundations-oil__gallery,
+  .chiaroscuro__gallery,
+  .watercolor__gallery,
+  .life-drawing {
+    display: grid;
+    gap: 32px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Foundations in Oil staggered images (248:1742) */
+  .foundations-oil__artwork--first {
+    aspect-ratio: 318 / 233;
+    height: auto;
+    justify-self: start;
+    max-width: none;
+    width: 81.5%;
+  }
+
+  .foundations-oil__artwork--second {
+    aspect-ratio: 348 / 192;
+    height: auto;
+    justify-self: center;
+    max-width: none;
+    width: 89.2%;
+  }
+
+  .foundations-oil__artwork--third {
+    aspect-ratio: 245 / 326;
+    height: auto;
+    justify-self: end;
+    max-width: none;
+    width: 62.8%;
+  }
+
+  /* Chiaroscuro staggered images (248:1703) */
+  .chiaroscuro__artwork--first {
+    aspect-ratio: 166 / 194;
+    height: auto;
+    justify-self: end;
+    max-width: none;
+    width: 42.6%;
+  }
+
+  .chiaroscuro__artwork--second {
+    aspect-ratio: 309 / 242;
+    height: auto;
+    justify-self: center;
+    max-width: none;
+    width: 79.2%;
+  }
+
+  .chiaroscuro__artwork--third {
+    aspect-ratio: 371 / 272;
+    height: auto;
+    justify-self: start;
+    max-width: none;
+    width: 95.1%;
+  }
+
+  /* Watercolor staggered images (248:1715): right landscape, left portrait, right portrait */
+  .watercolor__title {
+    order: 1;
+  }
+
+  .watercolor__artwork--second {
+    aspect-ratio: 320 / 222;
+    height: auto;
+    justify-self: end;
+    max-width: none;
+    order: 2;
+    width: 82%;
+  }
+
+  .watercolor__artwork--first {
+    aspect-ratio: 251 / 401;
+    height: auto;
+    justify-self: start;
+    margin-top: 0;
+    max-width: none;
+    order: 3;
+    transform: none;
+    width: 64.4%;
+  }
+
+  .watercolor__artwork--third {
+    aspect-ratio: 328 / 460;
+    height: auto;
+    justify-self: end;
+    max-width: none;
+    order: 4;
+    transform: none;
+    width: 84.1%;
+  }
+
+  .watercolor__details {
+    order: 5;
+  }
+
+  /* Life Drawing staggered images (248:1731) */
+  .life-drawing__hero {
+    aspect-ratio: 358 / 239;
+    height: auto;
+    justify-self: center;
+    margin-top: 0;
+    max-width: none;
+    width: calc(100% - 32px);
+  }
+
+  .life-drawing__secondary {
+    aspect-ratio: 346 / 195;
+    height: auto;
+    justify-self: start;
+    max-width: none;
+    width: 88.7%;
+  }
+
+  /* Workshop details & centered Mobile Buttons */
+  .foundations-oil__details,
+  .chiaroscuro__details,
+  .watercolor__details,
+  .life-drawing__details {
+    color: #141414;
+    display: flex;
+    flex-direction: column;
+    font-family: var(--theme-font-inter);
+    font-size: 20px;
+    font-weight: 500;
+    gap: 32px;
+    letter-spacing: -0.46px;
+    line-height: 1.5;
+    max-width: none;
+    padding: 0 32px;
+    text-align: left;
+  }
+
+  .watercolor__details {
+    padding-inline: 16px;
+  }
+
+  .life-drawing__details {
+    padding-inline: 32px;
+  }
+
+  .foundations-oil__instructor,
+  .chiaroscuro__instructor,
+  .watercolor__instructor,
+  .life-drawing__instructor {
+    margin-top: 0;
+  }
+
+  .foundations-oil__schedule,
+  .chiaroscuro__schedule,
+  .watercolor__schedule,
+  .life-drawing__schedule {
+    margin-top: -28px;
+  }
+
+  .foundations-oil__link,
+  .chiaroscuro__link,
+  .watercolor__link,
+  .life-drawing__link {
+    align-self: center;
+    margin-inline: auto;
+  }
+
+  /* -------------------------------------------------------------------------
+   * Open Atelier Mobile (163:886, 248:1761, 248:1774)
+   * ---------------------------------------------------------------------- */
+  .the-process {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 64px;
+    padding-block: 150px;
+  }
+
+  .the-process__title {
+    color: #000000;
+    font-family: var(--theme-font-bodonimoda);
+    font-size: clamp(3rem, 16.4vw, 4rem);
+    font-weight: 700;
+    letter-spacing: -1.472px;
+    line-height: 1.5;
+    order: 1;
+    padding-inline: 16px;
+    text-align: center;
+    width: 100%;
+  }
+
+  .the-process__image {
+    aspect-ratio: 390 / 314;
+    margin: 0;
+    order: 2;
+    width: 100%;
+  }
+
+  .the-process__steps {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 64px;
+    max-width: none;
+    order: 3;
+    padding-inline: 16px;
+    text-align: center;
+    width: 100%;
+  }
+
+  .the-process__step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+  }
+
+  .the-process__step-title {
+    color: rgba(0, 0, 0, 0.8);
+    font-family: var(--theme-font-bodonimoda);
+    font-size: 36px;
+    font-weight: 500;
+    justify-content: center;
+    letter-spacing: -0.828px;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  .the-process__step-description {
+    color: rgba(0, 0, 0, 0.8);
+    font-family: var(--theme-font-inter);
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: -0.46px;
+    line-height: 1.5;
+    margin: 0;
+    max-width: none;
+    text-align: center;
+  }
+
+  /* Tiers Phone (248:1774) */
+  .tiers__layout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 64px;
+    padding-block: 150px;
+  }
+
+  .tiers__title {
+    color: #000000;
+    font-family: var(--theme-font-bodonimoda);
+    font-size: clamp(3rem, 16.4vw, 4rem);
+    font-weight: 700;
+    letter-spacing: -1.472px;
+    line-height: 1.5;
+    padding-inline: 16px;
+    text-align: center;
+    white-space: normal;
+    width: 100%;
+  }
+
+  .tiers__image {
+    aspect-ratio: 855 / 557;
+    margin-inline: 0;
+    width: 100%;
+  }
+
+  .tiers__list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+    padding-inline: 16px;
+    width: 100%;
+  }
+
+  .tiers__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    text-align: center;
+    width: 100%;
+  }
+
+  .tiers__item-title {
+    color: rgba(0, 0, 0, 0.8);
+    flex-wrap: wrap;
+    font-family: var(--theme-font-bodonimoda);
+    font-size: 36px;
+    font-weight: 500;
+    justify-content: center;
+    letter-spacing: -0.828px;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  .tiers__item-description {
+    color: rgba(0, 0, 0, 0.8);
+    font-family: var(--theme-font-inter);
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: -0.46px;
+    line-height: 1.5;
+    margin: 0;
+    max-width: none;
+    text-align: center;
+  }
+
+  /* -------------------------------------------------------------------------
+   * About Mobile (163:915)
+   * ---------------------------------------------------------------------- */
+  .about {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100svh;
+    padding: 120px 16px 96px !important;
+  }
+
+  .about-quote {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    text-align: center;
+  }
+
+  .about-quote__text {
+    color: #141414;
+    font-family: var(--theme-font-bodonimoda);
+    font-size: clamp(2rem, 9.2vw, 2.25rem);
+    font-weight: 500;
+    letter-spacing: -0.828px;
+    line-height: 1.5;
+    margin: 0 auto;
+    max-width: 320px;
+    text-align: center;
+  }
+
+  .about-quote__attribution {
+    color: #141414;
+    font-size: 18px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  /* Who Are We? Mobile (248:1800) */
+  .who-are-we__layout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 64px;
+    padding: 150px 32px;
+  }
+
+  .who-are-we__title {
+    color: #000000;
+    font-family: var(--theme-font-bodonimoda);
+    font-size: clamp(3.75rem, 22vw, 6rem);
+    font-weight: 700;
+    letter-spacing: -2.208px;
+    line-height: 1.35;
+    text-align: center;
+    width: 100%;
+  }
+
+  .who-are-we__description {
+    color: rgba(0, 0, 0, 0.8);
+    font-family: var(--theme-font-inter);
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: -0.46px;
+    line-height: 1.5;
+    max-width: none;
+    text-align: left;
+    width: 100%;
+  }
+
+  /* ABOUT US Mobile (248:1959) */
+  .about_us,
+  .about-us__layout {
+    min-height: 0;
+  }
+
+  .about-us__layout {
+    justify-content: center;
+    padding: 150px 16px 75px;
+  }
+
+  .about-us__title {
+    color: #000000;
+    font-family: var(--theme-font-bodonimoda);
+    font-size: clamp(3.75rem, 22vw, 6rem);
+    font-weight: 700;
+    letter-spacing: -2.208px;
+    line-height: 1.35;
+    text-align: center;
+  }
+
+  /* Maxina Mobile (248:1805): right portrait + bio, left portrait, right portrait */
+  .maxina__layout {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 64px;
+    padding: 75px 0 150px;
+  }
+
+  .maxina__image--bottom-right {
+    align-self: flex-end;
+    aspect-ratio: 326 / 489;
+    order: 1;
+    width: 83.6%;
+  }
+
+  .maxina__details {
+    align-self: flex-end;
+    margin-top: -32px;
+    max-width: none;
+    order: 2;
+    padding-inline: 16px;
+    width: 86.2%;
+  }
+
+  .maxina__name {
+    color: rgba(0, 0, 0, 0.8);
+    font-family: var(--theme-font-bodonimoda);
+    font-size: 36px;
+    font-weight: 500;
+    letter-spacing: -0.828px;
+    line-height: 1.5;
+  }
+
+  .maxina__description {
+    color: rgba(0, 0, 0, 0.8);
+    font-family: var(--theme-font-inter);
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: -0.46px;
+    line-height: 1.5;
+    margin-top: 16px;
+  }
+
+  .maxina__image--top-right {
+    align-self: flex-start;
+    aspect-ratio: 330 / 495;
+    order: 3;
+    width: 84.6%;
+  }
+
+  .maxina__image--left {
+    align-self: flex-end;
+    aspect-ratio: 330 / 494;
+    order: 4;
+    width: 84.6%;
+  }
+
+  /* Max Phone (248:1817): left portrait + bio, right landscape, left landscape */
+  .max__layout {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 64px;
+    padding: 150px 0;
+  }
+
+  .max__image--bottom-left {
+    align-self: flex-start;
+    aspect-ratio: 336 / 395;
+    max-width: none;
+    order: 1;
+    width: 86.2%;
+  }
+
+  .max__details {
+    align-self: flex-start;
+    margin-top: -32px;
+    max-width: none;
+    order: 2;
+    padding-inline: 16px;
+    width: 86.2%;
+  }
+
+  .max__name {
+    color: rgba(0, 0, 0, 0.8);
+    font-family: var(--theme-font-bodonimoda);
+    font-size: 36px;
+    font-weight: 500;
+    letter-spacing: -0.828px;
+    line-height: 1.5;
+  }
+
+  .max__description {
+    color: rgba(0, 0, 0, 0.8);
+    font-family: var(--theme-font-inter);
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: -0.46px;
+    line-height: 1.5;
+    margin-top: 16px;
+  }
+
+  .max__image--top-left {
+    align-self: flex-end;
+    aspect-ratio: 352 / 198;
+    max-width: none;
+    order: 3;
+    width: 90.3%;
+  }
+
+  .max__image--middle-right {
+    align-self: flex-start;
+    aspect-ratio: 354 / 199;
+    max-width: none;
+    order: 4;
+    width: 90.8%;
+  }
+
+  /* Funny image Phone (248:1797) */
+  .funny_image {
+    padding-block: 150px !important;
+  }
+
+  .funny-image__layout {
+    padding-inline: 16px;
+  }
+
+  .funny-image__photo {
+    aspect-ratio: 358 / 239;
+    width: 100%;
+  }
+
+  .funny-image__caption {
+    color: #000000;
+    font-family: var(--theme-font-inter);
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: -0.46px;
+    line-height: 1.5;
+    margin: 70px 0 0;
+    max-width: none;
+    padding-bottom: 0;
+    text-align: right;
+  }
+
+  /* Ratelier Information Phone (248:1789) */
+  .ratelier_information {
+    padding-block: 150px !important;
+  }
+
+  .ratelier-information__panel {
+    gap: 64px;
+    min-height: 0;
+    padding: 0 16px;
+  }
+
+  .ratelier-information__title {
+    color: #000000;
+    font-family: var(--theme-font-bodonimoda);
+    font-size: clamp(3rem, 16.4vw, 4rem);
+    font-weight: 700;
+    letter-spacing: -1.472px;
+    line-height: 1.5;
+  }
+
+  .ratelier-information__details {
+    color: #000000;
+    display: flex;
+    flex-direction: column;
+    font-family: var(--theme-font-inter);
+    font-size: 20px;
+    font-weight: 500;
+    gap: 32px;
+    letter-spacing: -0.46px;
+    line-height: 1.5;
+    width: 100%;
+  }
+
+  .ratelier-information__hours,
+  .ratelier-information__emails {
+    margin: 0 !important;
+    max-width: none;
+  }
+
+  /* -------------------------------------------------------------------------
+   * Login / Sign In Mobile (254:1466, 253:1359)
+   * ---------------------------------------------------------------------- */
+  .sign_in {
+    display: flex;
+    align-items: center;
+    height: auto;
+    min-height: calc(100svh - 95px);
+    padding: 120px 0 64px !important;
+  }
+
+  .sign-in__layout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 64px;
+    height: auto;
+    margin: 0 auto;
+    max-width: 550px;
+    padding-inline: 24px;
+    width: 100%;
+  }
+
+  .sign-in__heading-column,
+  .sign-in__form-wrap {
+    height: auto;
+    width: 100%;
+  }
+
+  .sign-in__title {
+    color: #141414;
+    font-family: var(--theme-font-bodonimoda);
+    font-size: clamp(4rem, 24.5vw, 6rem);
+    font-weight: 700;
+    letter-spacing: -2.208px;
+    line-height: 1.15;
+    text-align: center;
+  }
+
+  .sign-in #loginform {
+    align-items: center;
+    gap: 32px;
+    height: auto;
+    width: 100%;
+  }
+
+  .sign-in #loginform p.login-username,
+  .sign-in #loginform p.login-password {
+    gap: 8px;
+  }
+
+  .sign-in #loginform label {
+    font-size: 20px;
+    letter-spacing: -0.46px;
+    line-height: 1.5;
+  }
+
+  .sign-in #loginform input[type="text"],
+  .sign-in #loginform input[type="password"] {
+    border: 1px solid #141414;
+    border-radius: 0;
+    font-size: 18px;
+    height: 52px;
+  }
+
+  .sign-in #loginform .login-submit {
+    align-self: center;
+  }
+
+  .sign-in #loginform input[type="submit"] {
+    font-size: 20px;
+    letter-spacing: -0.46px;
+    line-height: 1.5;
+    padding: 12px 24px;
+  }
+
+  body:has(#main > .sign_in) .site-footer {
+    height: auto;
+    margin-top: 32px;
+  }
+}
