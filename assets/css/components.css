@@ -3,6 +3,9 @@
  */
 .intro-image {
   display: block;
+  width: 100%;
+  max-height: 75svh;
+  object-fit: cover;
 }
 
 /*** Button ***/
@@ -11,6 +14,7 @@
 .btn-secondary {
   border-radius: 0.75rem;
   padding: 0.75rem 1.5rem;
+  min-height: 44px;
 }
 
 .btn-primary {
@@ -28,6 +32,7 @@
 
 .projecttheme-image-slider .carousel-inner {
   aspect-ratio: 16 / 9;
+  max-height: 70svh;
   overflow: hidden;
 }
 
@@ -38,6 +43,7 @@
 
 .projecttheme-image-slider .carousel-item img {
   object-fit: cover;
+  object-position: center;
 }
 
 

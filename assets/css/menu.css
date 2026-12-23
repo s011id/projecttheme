@@ -1,7 +1,8 @@
 /*
  * Menus
  */
-.menu-toggle {
+.menu-toggle,
+.menu-backdrop {
   display: none;
 }
 
@@ -15,10 +16,26 @@
   align-items: center;
   padding: 0;
   margin: 0;
-  gap: 20px;
+  gap: clamp(0.75rem, 2.2vw, 2rem);
 }
 
-#site-navigation .main-menu li a,
+#site-navigation .main-menu li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--theme-font-inter);
+  font-size: clamp(1rem, 1.67vw, 1.5rem);
+  font-weight: 500;
+  letter-spacing: var(--theme-tracking);
+  line-height: 1.5;
+  white-space: nowrap;
+  color: inherit;
+  text-decoration: none;
+  padding: 0.4rem 0.25rem;
+  border-radius: 4px;
+  position: relative;
+}
+
 #menu-footer li a {
   font-family: var(--theme-font-inter);
   font-weight: 500;
@@ -29,24 +46,19 @@
   transition: var(--theme-transition);
 }
 
-#site-navigation .main-menu li a:hover,
 #menu-footer li a:hover {
   background-color: var(--theme-color-accent);
 }
 
-#site-navigation .main-menu li > a {
-  position: relative;
-}
-
 #site-navigation .main-menu li > a::after {
   background-color: currentColor;
-  bottom: 0.125rem;
+  bottom: 2px;
   content: "";
   height: 2px;
   left: 50%;
   position: absolute;
   transform: translateX(-50%);
-  transition: width 0.18s ease;
+  transition: width 0.2s ease, background-color 0.2s ease;
   width: 0;
 }
 
@@ -55,8 +67,9 @@
   width: 57px;
 }
 
-#site-navigation .main-menu li:not(.current-menu-item):not(.current_page_item) > a:hover::after {
-  width: 1.75rem;
+#site-navigation .main-menu li:not(.current-menu-item):not(.current_page_item) > a:hover::after,
+#site-navigation .main-menu li:not(.current-menu-item):not(.current_page_item) > a:focus-visible::after {
+  width: 28px;
 }
 
 #menu-footer {
@@ -67,6 +80,7 @@
   gap: 20px;
 }
 
+/* Mobile Toggle, Aesthetic X & Dropdown Drawer (176:1084 / 176:1341) */
 @media (max-width: 767px) {
   #site-navigation {
     position: static;
@@ -80,23 +94,46 @@
     border-bottom: 0;
   }
 
+  /* 44x44px touch target optically right-aligned flush with stacked nav links */
   .menu-toggle {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    pointer-events: all;
+    pointer-events: auto;
     margin-left: auto;
+    margin-right: -9px;
     border: 0;
+    border-radius: 8px;
     background: transparent;
-    color: var(--theme-color-primary);
+    color: inherit;
     cursor: pointer;
     padding: 0;
-    height: 30px;
-    width: 30px;
+    width: 44px;
+    height: 44px;
     position: relative;
-    top: auto;
-    right: auto;
     z-index: 1010;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .menu-toggle:hover,
+  .menu-toggle:active {
+    background-color: rgba(20, 20, 20, 0.07);
+  }
+
+  body:has(#main > .main_pages_desktop) header.site-header:not(.is-scrolled):not(.is-menu-open) .menu-toggle:hover,
+  body:has(#main > .main_pages_desktop) header.site-header:not(.is-scrolled):not(.is-menu-open) .menu-toggle:active,
+  body:has(#main > .home_desktop) header.site-header:not(.is-scrolled):not(.is-menu-open) .menu-toggle:hover,
+  body:has(#main > .home_desktop) header.site-header:not(.is-scrolled):not(.is-menu-open) .menu-toggle:active,
+  body:has(#main > .workshops) header.site-header:not(.is-scrolled):not(.is-menu-open) .menu-toggle:hover,
+  body:has(#main > .workshops) header.site-header:not(.is-scrolled):not(.is-menu-open) .menu-toggle:active,
+  body:has(#main > .open_atelier) header.site-header:not(.is-scrolled):not(.is-menu-open) .menu-toggle:hover,
+  body:has(#main > .open_atelier) header.site-header:not(.is-scrolled):not(.is-menu-open) .menu-toggle:active {
+    background-color: rgba(255, 255, 255, 0.14);
+  }
+
+  .menu-toggle:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
   }
 
   .menu-toggle-label {
@@ -111,58 +148,87 @@
     border: 0;
   }
 
+  /* 26x18px glyph with 2px strokes matching Ratelier underline grammar */
   .menu-toggle-icon {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    width: 30px;
-    height: 22px;
+    width: 26px;
+    height: 18px;
   }
 
   .menu-toggle-icon span {
     display: block;
-    height: 3px;
+    height: 2px;
     width: 100%;
-    border-radius: 2px;
+    border-radius: 1px;
     background-color: currentColor;
-    transition: transform 0.2s ease-in-out, opacity 0.2s ease-in-out;
+    transform-origin: center;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
   }
 
   .menu-toggle[aria-expanded="true"] .menu-toggle-icon span:nth-child(1) {
-    transform: translateY(9.5px) rotate(45deg);
+    transform: translateY(8px) rotate(45deg);
   }
 
   .menu-toggle[aria-expanded="true"] .menu-toggle-icon span:nth-child(2) {
     opacity: 0;
+    transform: scaleX(0);
   }
 
   .menu-toggle[aria-expanded="true"] .menu-toggle-icon span:nth-child(3) {
-    transform: translateY(-9.5px) rotate(-45deg);
+    transform: translateY(-8px) rotate(-45deg);
   }
 
-  /* Drop Down Landing Page Mobile (176:1068) */
-  #site-navigation .main-menu-container {
+  /* Translucent backdrop scrim for light-page separation & tap-outside dismissal */
+  .menu-backdrop {
+    display: block;
     position: fixed;
-    top: 0;
+    top: var(--wp-admin-bar-height);
+    right: 0;
+    bottom: 0;
     left: 0;
-    width: 100%;
-    background-color: #ffffff;
-    box-sizing: border-box;
-    padding: 95px 32px 32px;
-    transform: translateY(-110%);
+    z-index: 1004;
+    background-color: rgba(20, 20, 20, 0.16);
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    transition: transform 0.25s ease-in-out, opacity 0.2s ease-in-out, visibility 0.25s ease-in-out;
+    transition: opacity 0.24s ease, visibility 0.24s ease;
+  }
+
+  #site-navigation.is-open .menu-backdrop {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  /* Drop Down Menu Mobile (176:1084) */
+  #site-navigation .main-menu-container {
+    position: fixed;
+    top: var(--wp-admin-bar-height);
+    left: 0;
+    width: 100%;
+    max-height: calc(100svh - var(--wp-admin-bar-height));
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    background-color: #ffffff;
+    border: 0;
+    box-shadow: 0 16px 40px rgba(20, 20, 20, 0.08);
+    box-sizing: border-box;
+    padding: 98px clamp(20px, 8.2vw, 32px) 36px;
+    transform: translateY(-105%);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, visibility 0.28s ease;
     z-index: 1005;
-    box-shadow: 0 12px 32px rgba(20, 20, 20, 0.08);
   }
 
   #site-navigation.is-open .main-menu-container {
     transform: translateY(0);
     opacity: 1;
     visibility: visible;
-    pointer-events: all;
+    pointer-events: auto;
   }
 
   #site-navigation .main-menu {
@@ -181,11 +247,13 @@
   }
 
   #site-navigation .main-menu li a {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     font-family: var(--theme-font-inter);
     font-size: 20px;
     font-weight: 500;
-    letter-spacing: -0.46px;
+    letter-spacing: var(--theme-tracking);
     line-height: 1.5;
     color: #141414;
     padding: 10px 0;
@@ -204,5 +272,23 @@
   #site-navigation .main-menu li.current-menu-item > a::after,
   #site-navigation .main-menu li.current_page_item > a::after {
     width: 47px;
+  }
+}
+
+@media (max-width: 600px) {
+  body.admin-bar header.site-header.is-scrolled #site-navigation .main-menu-container,
+  body.admin-bar header.site-header.is-scrolled #site-navigation .menu-backdrop {
+    top: 0;
+    max-height: 100svh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-toggle,
+  .menu-toggle-icon span,
+  .menu-backdrop,
+  #site-navigation .main-menu-container,
+  #site-navigation .main-menu li > a::after {
+    transition: none;
   }
 }

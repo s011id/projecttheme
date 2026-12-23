@@ -4,7 +4,6 @@
  * Keep colors and reusable theme values here.
  */
 :root {
-  :root {
   --theme-color-primary: #141414;
   --theme-color-secondary: #141414;
   --theme-color-tertiary: #ffffff;
@@ -12,16 +11,51 @@
   --theme-color-accent-2: rgba(30, 30, 30, 0.55);
   --theme-color-body: #ffffff;
   --theme-transition: all 0.3s ease-in-out;
-}
 
---theme-font-size-base: 16px;
+  --theme-font-size-base: 16px;
   --theme-font-size-large: 20px;
   --theme-font-size-small: 14px;
 
---theme-font-inter: "Inter", sans-serif;
---theme-font-bodonimoda: "Bodoni Moda", serif;
+  --theme-font-inter: "Inter", sans-serif;
+  --theme-font-bodonimoda: "Bodoni Moda", serif;
 
---theme-font-body: var(--theme-font-inter);
---theme-font-heading: var(--theme-font-bodonimoda);
+  --theme-font-body: var(--theme-font-inter);
+  --theme-font-heading: var(--theme-font-bodonimoda);
 
+  --theme-line-height-body: 1.5;
+  --theme-line-height-heading: 1.25;
+  --theme-tracking: -0.023em;
+  --theme-divider-width: 1.5px;
+
+  --site-header-height-desktop: 88px;
+  --site-header-height-scrolled: 88px;
+  --site-header-height-mobile: 88px;
+  --wp-admin-bar-height: 0px;
+
+  --section-py: clamp(5rem, 11vw, 12rem);
+  --section-py-half: clamp(2.5rem, 5.5vw, 6rem);
+}
+
+@media (max-width: 991px) {
+  :root {
+    --section-py: clamp(4rem, 7vw, 5.5rem);
+    --section-py-half: clamp(2rem, 3.5vw, 2.75rem);
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --section-py: clamp(4rem, 15vw, 6.5rem);
+    --section-py-half: clamp(2rem, 7.5vw, 3.25rem);
+  }
+}
+
+body.admin-bar {
+  --wp-admin-bar-height: 32px;
+}
+
+@media (max-width: 782px) {
+  body.admin-bar {
+    --wp-admin-bar-height: 46px;
+  }
 }

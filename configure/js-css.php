@@ -12,10 +12,16 @@ function projecttheme_enqueue_assets() {
 	$theme_css     = $theme_path . '/assets/css/theme.css';
 	$theme_js      = $theme_path . '/assets/js/main.js';
 	$theme_styles  = glob( $theme_path . '/assets/css/*.css' );
+	$theme_scripts = glob( $theme_path . '/assets/js/*.js' );
 	$theme_version = $theme_css && file_exists( $theme_css ) ? filemtime( $theme_css ) : null;
+	$js_version    = $theme_js && file_exists( $theme_js ) ? filemtime( $theme_js ) : null;
 
 	if ( $theme_styles ) {
 		$theme_version = max( array_map( 'filemtime', $theme_styles ) );
+	}
+
+	if ( $theme_scripts ) {
+		$js_version = max( array_map( 'filemtime', $theme_scripts ) );
 	}
 
 	wp_enqueue_style(
@@ -44,7 +50,7 @@ function projecttheme_enqueue_assets() {
 		'projecttheme-main',
 		$theme_uri . '/assets/js/main.js',
 		array( 'projecttheme-bootstrap-script' ),
-		file_exists( $theme_js ) ? filemtime( $theme_js ) : null,
+		$js_version,
 		true
 	);
 

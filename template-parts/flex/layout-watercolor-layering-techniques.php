@@ -25,7 +25,7 @@ $images = [
 ];
 $link_title = is_array($link) && !empty($link['title']) ? $link['title'] : '';
 ?>
-<div class="watercolor">
+<div id="watercolor-layering-techniques" class="watercolor">
   <div class="watercolor__gallery">
     <?php if ($title) : ?>
       <h2 class="watercolor__title"><?php echo nl2br(esc_html($title)); ?></h2>

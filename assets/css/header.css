@@ -1,96 +1,173 @@
 /*
  * Header
+ *
+ * Unified fixed header across ALL pages and ALL scroll states:
+ * - Zero vertical/horizontal jump between pages or on scroll
+ * - Zero black outline, border, or shadow on header chrome
+ * - Desktop Top Bar When Scrolling (176:808)
+ * - Mobile Scrolling Bar (176:1341) & Dropdown Header (176:1084)
  */
-header {
+header,
+header.site-header {
   background-color: var(--theme-color-body);
-  border-bottom: 1px solid var(--theme-color-primary);
+  background-image: none;
+  border: 0;
+  border-bottom: 0;
+  box-shadow: none;
+  box-sizing: border-box;
+  color: var(--theme-color-primary);
   display: flex;
   justify-content: space-between;
   align-items: center;
+  outline: 0;
   position: fixed;
+  top: var(--wp-admin-bar-height);
+  left: 0;
   width: 100%;
   z-index: 1000;
-  top: 0;
-  left: 0;
-  padding: 1rem;
-}
-
-@media (min-width: 768px) {
-  header {
-    position: relative;
-    padding: 2rem 3rem;
-  }
+  padding: 22px clamp(20px, 8.2vw, 32px);
+  transition: background-color 0.24s ease, color 0.24s ease;
 }
 
 .site-title {
   margin: 0;
 }
 
+header.site-header .site-branding {
+  position: relative;
+  z-index: 1010;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+header.site-header .site-branding a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  color: inherit;
+}
+
 .site-logo {
   display: block;
-  width: min(100%, 180px);
+  width: clamp(92px, 8.2vw, 116px);
   height: auto;
+  transition: filter 0.24s ease;
 }
 
+/* Active Home logo underline matching Figma 176:808 / 176:1084 */
+body.home header.site-header .site-branding a::after,
+body.front-page header.site-header .site-branding a::after,
+body:has(#main > .home_desktop) header.site-header .site-branding a::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -10px;
+  width: 57px;
+  height: 2px;
+  background-color: currentColor;
+  transform: translateX(-50%);
+  transition: background-color 0.24s ease;
+}
+
+/* Dark photo hero overlay state (before scroll & menu closed) */
+body:has(#main > .main_pages_desktop) header.site-header:not(.is-scrolled):not(.is-menu-open),
+body:has(#main > .home_desktop) header.site-header:not(.is-scrolled):not(.is-menu-open),
+body:has(#main > .workshops) header.site-header:not(.is-scrolled):not(.is-menu-open),
+body:has(#main > .open_atelier) header.site-header:not(.is-scrolled):not(.is-menu-open) {
+  background-color: transparent;
+  background-image: linear-gradient(to bottom, rgba(15, 17, 13, 0.42) 0%, rgba(15, 17, 13, 0) 100%);
+  border: 0;
+  border-bottom: 0;
+  box-shadow: none;
+  color: #ffffff;
+  outline: 0;
+}
+
+body:has(#main > .main_pages_desktop) header.site-header:not(.is-scrolled):not(.is-menu-open) .site-logo,
+body:has(#main > .home_desktop) header.site-header:not(.is-scrolled):not(.is-menu-open) .site-logo,
+body:has(#main > .workshops) header.site-header:not(.is-scrolled):not(.is-menu-open) .site-logo,
+body:has(#main > .open_atelier) header.site-header:not(.is-scrolled):not(.is-menu-open) .site-logo {
+  filter: brightness(0) invert(1);
+}
+
+/* Scrolled & open-menu state — pure borderless white bar, identical geometry */
+header.site-header.is-scrolled,
+header.site-header.is-menu-open {
+  background-color: #ffffff;
+  background-image: none;
+  border: 0;
+  border-bottom: 0;
+  box-shadow: none;
+  color: #141414;
+  outline: 0;
+}
+
+header.site-header.is-scrolled .site-logo,
+header.site-header.is-menu-open .site-logo {
+  filter: none;
+}
+
+/* Desktop Header (>= 768px) — constant geometry across ALL pages & scroll states */
 @media (min-width: 768px) {
-  .site-logo {
-    width: min(100%, 283px);
+  header,
+  header.site-header {
+    position: fixed;
+    top: var(--wp-admin-bar-height);
+    left: 0;
+    padding: clamp(1rem, 1.35vw, 1.25rem) clamp(1.5rem, 8.5vw, 8.5rem);
+  }
+
+  /* Default non-ACF / fallback pages clear the fixed desktop header */
+  body:not(:has(#main > .main_pages_desktop)):not(:has(#main > .home_desktop)):not(:has(#main > .workshops)):not(:has(#main > .open_atelier)):not(:has(#main > .about)):not(:has(#main > .sign_in)) #main {
+    padding-top: var(--site-header-height-desktop);
   }
 }
 
+/* Mobile Header (<= 767px) — constant geometry across ALL pages & scroll states */
 @media (max-width: 767px) {
+  header,
   header.site-header {
-    background-color: #ffffff;
-    border-bottom: 0;
-    box-sizing: border-box;
-    min-height: 95px;
-    padding: 25px 32px 19px;
+    min-height: var(--site-header-height-mobile);
+    padding: 22px clamp(20px, 8.2vw, 32px);
     position: fixed;
-    top: 0;
+    top: var(--wp-admin-bar-height);
     left: 0;
     width: 100%;
-    z-index: 1000;
-    transition: background-color 0.2s ease, box-shadow 0.2s ease;
-  }
-
-  header.site-header .site-branding {
-    position: relative;
-    z-index: 1010;
-    display: flex;
-    align-items: center;
-  }
-
-  header.site-header .site-branding a {
-    display: inline-flex;
-    flex-direction: column;
-    align-items: center;
   }
 
   header.site-header .site-logo {
     width: 90px;
     height: 37px;
     object-fit: contain;
-    transition: filter 0.2s ease;
   }
 
-  /* Scrolled sticky white mobile header (Menu bar when Scrolling Mobile, 176:1341) */
-  header.site-header.is-scrolled,
-  header.site-header.is-menu-open {
-    background-color: #ffffff !important;
-    color: #141414 !important;
-    position: fixed !important;
+  body.home header.site-header .site-branding a::after,
+  body.front-page header.site-header .site-branding a::after,
+  body:has(#main > .home_desktop) header.site-header .site-branding a::after {
+    width: 47px;
+    bottom: -10px;
   }
 
-  header.site-header.is-scrolled {
-    box-shadow: 0 1px 0 rgba(20, 20, 20, 0.08);
+  /* Default non-ACF / fallback pages clear the fixed mobile header */
+  body:not(:has(#main > .main_pages_desktop)):not(:has(#main > .home_desktop)):not(:has(#main > .workshops)):not(:has(#main > .open_atelier)):not(:has(#main > .about)):not(:has(#main > .sign_in)) #main {
+    padding-top: var(--site-header-height-mobile);
   }
+}
 
-  header.site-header.is-scrolled .site-logo,
-  header.site-header.is-scrolled .menu-toggle,
-  header.site-header.is-menu-open .site-logo,
-  header.site-header.is-menu-open .menu-toggle,
-  header.site-header.is-menu-open #site-navigation .main-menu li a {
-    filter: none !important;
-    color: #141414 !important;
+@media (max-width: 600px) {
+  body.admin-bar header.site-header.is-scrolled {
+    top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  header,
+  header.site-header,
+  .site-logo,
+  body.home header.site-header .site-branding a::after,
+  body.front-page header.site-header .site-branding a::after,
+  body:has(#main > .home_desktop) header.site-header .site-branding a::after {
+    transition: none;
   }
 }

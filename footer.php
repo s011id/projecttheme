@@ -12,7 +12,7 @@
       <p>Fri - Sat: 10:00 - 21:00</p>
     </div>
 
-    <div class="footer-nav">
+    <nav class="footer-nav" aria-label="<?php esc_attr_e( 'Footer navigation', 'textdomaintomodify' ); ?>">
      <?php
       wp_nav_menu( array(
       'menu'      => 'Footer Menu 1',
@@ -20,7 +20,7 @@
       'container' => false,
       ) );
       ?>
-    </div>
+    </nav>
 
     <div class="footer-contact">
       <p><a href="mailto:max@mustermann.at">max@mustermann.at</a><br>

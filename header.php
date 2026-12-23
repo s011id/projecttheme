@@ -10,6 +10,7 @@
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 <div id="page" class="site">
+  <a class="skip-link" href="#main"><?php esc_html_e( 'Skip to content', 'textdomaintomodify' ); ?></a>
 
   <header id="masthead" class="site-header">
     <div class="site-branding">
@@ -17,20 +18,22 @@
 
     </div><!-- .site-branding -->
 
-    <nav id="site-navigation" class="main-navigation">
+    <nav id="site-navigation" class="main-navigation" aria-label="<?php esc_attr_e( 'Primary navigation', 'textdomaintomodify' ); ?>">
         <button
           class="menu-toggle"
           type="button"
           aria-controls="menu-main"
           aria-expanded="false"
+          aria-label="<?php esc_attr_e( 'Open menu', 'textdomaintomodify' ); ?>"
         >
-          <span class="menu-toggle-label"><?php esc_html_e( 'Menu', 'textdomaintomodify' ); ?></span>
+          <span class="menu-toggle-label"><?php esc_html_e( 'Open menu', 'textdomaintomodify' ); ?></span>
           <span class="menu-toggle-icon" aria-hidden="true">
             <span></span>
             <span></span>
             <span></span>
           </span>
         </button>
+        <div class="menu-backdrop" aria-hidden="true"></div>
         <?php
         wp_nav_menu(
           array(

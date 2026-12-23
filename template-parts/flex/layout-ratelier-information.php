@@ -16,14 +16,15 @@ $phone = get_sub_field('ratelier_information_phone') ?: '0123456789';
     <p class="ratelier-information__hours"><?php echo nl2br(esc_html($opening_hours)); ?></p>
     <div class="ratelier-information__emails">
       <?php if ($email_one) : ?>
-        <p><?php echo esc_html($email_one); ?></p>
+        <p><a href="mailto:<?php echo esc_attr($email_one); ?>"><?php echo esc_html($email_one); ?></a></p>
       <?php endif; ?>
       <?php if ($email_two) : ?>
-        <p><?php echo esc_html($email_two); ?></p>
+        <p><a href="mailto:<?php echo esc_attr($email_two); ?>"><?php echo esc_html($email_two); ?></a></p>
       <?php endif; ?>
     </div>
     <?php if ($phone) : ?>
-      <p class="ratelier-information__phone">Phone: <?php echo esc_html($phone); ?></p>
+      <?php $phone_href = preg_replace('/[^0-9+]/', '', $phone); ?>
+      <p class="ratelier-information__phone">Phone: <a href="tel:<?php echo esc_attr($phone_href); ?>"><?php echo esc_html($phone); ?></a></p>
     <?php endif; ?>
   </div>
 </div>

@@ -3,17 +3,18 @@
  */
 .site-footer {
   background-color: var(--theme-color-body);
-  border: 4px solid #141414;
+  border: 0;
+  border-top: var(--theme-divider-width) solid #141414;
   box-sizing: border-box;
   color: #141414;
-  min-height: 400px;
-  padding: 64px clamp(2rem, 4.4vw, 63px);
-  margin-top: 5rem;
+  min-height: 360px;
+  padding: clamp(3rem, 4.5vw, 4rem) clamp(1.5rem, 4.4vw, 63px);
+  margin-top: 0;
   text-align: center;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 64px;
+  gap: clamp(2.5rem, 4.5vw, 4rem);
 }
 
 .footer-inner {
@@ -23,13 +24,20 @@
   max-width: 1700px;
   width: 100%;
   margin: 0 auto;
-  padding-inline: 32px;
+  padding-inline: clamp(0.5rem, 2.5vw, 2rem);
   align-items: center;
 }
 
 @media (min-width: 768px) {
   .footer-inner {
-    grid-template-columns: auto 1fr 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .footer-inner {
+    grid-template-columns: auto repeat(3, minmax(0, 1fr));
     gap: 2rem;
   }
 }
@@ -53,7 +61,7 @@
   font-family: var(--theme-font-bodonimoda);
   font-weight: 500;
   font-size: 24px;
-  letter-spacing: -0.552px;
+  letter-spacing: var(--theme-tracking);
   line-height: 1.5;
   color: rgba(0, 0, 0, 0.8);
 }
@@ -63,7 +71,7 @@
   font-family: var(--theme-font-inter);
   font-weight: 500;
   font-size: clamp(1rem, 1.55vw, 1.5rem);
-  letter-spacing: -0.552px;
+  letter-spacing: var(--theme-tracking);
   line-height: 1.5;
   margin: 0 0 16px;
 }
@@ -80,18 +88,22 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
 }
 
 .footer-nav #menu-footer li a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
   font-family: var(--theme-font-inter);
   font-weight: 500;
   font-size: clamp(1rem, 1.55vw, 1.5rem);
-  letter-spacing: -0.552px;
+  letter-spacing: var(--theme-tracking);
   line-height: 1.5;
   color: #141414;
   text-decoration: none;
-  padding: 0.25rem 0.6rem;
+  padding: 0.25rem 0.75rem;
   border-radius: 4px;
   transition: var(--theme-transition);
 }
@@ -101,7 +113,14 @@
 }
 
 .footer-contact a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
   color: #141414;
+  overflow-wrap: anywhere;
   text-decoration: none;
   transition: var(--theme-transition);
 }
@@ -120,7 +139,7 @@
   font-family: var(--theme-font-inter);
   font-weight: 500;
   font-size: clamp(1rem, 1.55vw, 1.5rem);
-  letter-spacing: -0.552px;
+  letter-spacing: var(--theme-tracking);
   line-height: 1.5;
   color: #141414;
   margin: 0;
@@ -129,7 +148,8 @@
 /* Footer Mobile (163:429) */
 @media (max-width: 767px) {
   .site-footer {
-    border: 4px solid #141414;
+    border: 0;
+    border-top: var(--theme-divider-width) solid #141414;
     box-sizing: border-box;
     gap: 32px;
     min-height: 0;
@@ -161,7 +181,7 @@
     font-family: var(--theme-font-bodonimoda);
     font-weight: 500;
     font-size: 24px;
-    letter-spacing: -0.552px;
+    letter-spacing: var(--theme-tracking);
     line-height: 1.5;
   }
 
@@ -175,21 +195,41 @@
 
   .footer-hours p,
   .footer-contact p {
-    font-size: 20px;
-    letter-spacing: -0.46px;
+    font-size: clamp(1rem, 5vw, 1.25rem);
+    letter-spacing: var(--theme-tracking);
     line-height: 1.5;
     margin: 0;
   }
 
+  .footer-contact p {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .footer-contact p br {
+    display: none;
+  }
+
+  .footer-contact a {
+    min-height: 44px;
+    padding: 6px 12px;
+  }
+
   .footer-nav #menu-footer {
-    gap: 8px;
+    gap: 4px;
   }
 
   .footer-nav #menu-footer li a {
-    font-size: 20px;
-    letter-spacing: -0.46px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    font-size: clamp(1rem, 5vw, 1.25rem);
+    letter-spacing: var(--theme-tracking);
     line-height: 1.5;
-    padding: 0;
+    padding: 6px 12px;
   }
 
   .footer-bottom {
@@ -197,8 +237,8 @@
   }
 
   .footer-bottom p {
-    font-size: 20px;
-    letter-spacing: -0.46px;
+    font-size: clamp(1rem, 5vw, 1.25rem);
+    letter-spacing: var(--theme-tracking);
     line-height: 1.5;
   }
 }

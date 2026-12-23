@@ -2,37 +2,50 @@ document.addEventListener('DOMContentLoaded', () => {
   const header = document.querySelector('#masthead.site-header');
   const navigation = document.querySelector('#site-navigation');
   const toggle = navigation?.querySelector('.menu-toggle');
+  const toggleLabel = toggle?.querySelector('.menu-toggle-label');
   const menu = navigation?.querySelector('.main-menu-container');
-
-  if (!navigation || !toggle || !menu) {
-    return;
-  }
-
+  const backdrop = navigation?.querySelector('.menu-backdrop');
   const mobileQuery = window.matchMedia('(max-width: 767px)');
 
   const updateScrollState = () => {
-    if (!header) {
-      return;
-    }
+    const isScrolled = window.scrollY > 40;
+    header?.classList.toggle('is-scrolled', isScrolled);
+    document.body.classList.toggle('is-scrolled', isScrolled);
+  };
 
-    if (mobileQuery.matches && window.scrollY > 40) {
-      header.classList.add('is-scrolled');
-    } else {
-      header.classList.remove('is-scrolled');
+  window.addEventListener('scroll', updateScrollState, { passive: true });
+  updateScrollState();
+
+  if (!navigation || !toggle || !menu) {
+    window.addEventListener('resize', updateScrollState);
+    return;
+  }
+
+  const setMenuState = (isOpen) => {
+    navigation.classList.toggle('is-open', isOpen);
+    header?.classList.toggle('is-menu-open', isOpen);
+    document.body.classList.toggle('is-menu-open', isOpen);
+    toggle.setAttribute('aria-expanded', String(isOpen));
+    const label = isOpen ? 'Close menu' : 'Open menu';
+    toggle.setAttribute('aria-label', label);
+    if (toggleLabel) {
+      toggleLabel.textContent = label;
     }
   };
 
   const closeMenu = () => {
-    navigation.classList.remove('is-open');
-    header?.classList.remove('is-menu-open');
-    toggle.setAttribute('aria-expanded', 'false');
+    if (!navigation.classList.contains('is-open')) {
+      return;
+    }
+    setMenuState(false);
   };
 
   toggle.addEventListener('click', () => {
-    const isOpen = navigation.classList.toggle('is-open');
-    header?.classList.toggle('is-menu-open', isOpen);
-    toggle.setAttribute('aria-expanded', String(isOpen));
+    const nextOpen = !navigation.classList.contains('is-open');
+    setMenuState(nextOpen);
   });
+
+  backdrop?.addEventListener('click', closeMenu);
 
   menu.querySelectorAll('a').forEach((link) => {
     link.addEventListener('click', closeMenu);
@@ -54,13 +67,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  window.addEventListener('scroll', updateScrollState, { passive: true });
   window.addEventListener('resize', () => {
     if (!mobileQuery.matches) {
       closeMenu();
     }
     updateScrollState();
   });
-
-  updateScrollState();
 });

@@ -3,3 +3,9 @@
  *
  * Add form-specific theme styles here.
  */
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--theme-color-primary);
+  outline-offset: 2px;
+}
