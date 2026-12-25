@@ -2332,6 +2332,7 @@
   grid-row: 3;
   justify-self: start;
   max-width: 24rem;
+  padding-block: clamp(1.25rem, 2.6vw, 2.25rem) clamp(1.5rem, 3vw, 2.75rem);
   width: 100%;
 }
 
@@ -2341,8 +2342,8 @@
   font-size: clamp(2.5rem, 4vw, 4rem);
   font-style: italic;
   font-weight: 700;
-  line-height: 1.14;
-  margin: 0;
+  line-height: 1.16;
+  margin: 0 0 clamp(1.25rem, 2vw, 1.75rem);
 }
 
 .maxina__description {
@@ -2352,7 +2353,7 @@
   font-weight: 400;
   letter-spacing: var(--theme-tracking-body);
   line-height: 1.6;
-  margin: 0.75rem 0 0;
+  margin: 0;
 }
 
 /* Max Editorial Layout (Centered & Intimately Scaled to Match Maxina's Vibe) */
@@ -2387,6 +2388,7 @@
   grid-column: 3 / 9;
   grid-row: 4;
   max-width: 28rem;
+  padding-block: clamp(1.25rem, 2.6vw, 2.25rem) clamp(1.5rem, 3vw, 2.75rem);
   width: 100%;
 }
 
@@ -2396,8 +2398,8 @@
   font-size: clamp(2.5rem, 4vw, 4rem);
   font-style: italic;
   font-weight: 700;
-  line-height: 1.14;
-  margin: 0;
+  line-height: 1.16;
+  margin: 0 0 clamp(1.25rem, 2vw, 1.75rem);
 }
 
 .max__description {
@@ -2407,7 +2409,7 @@
   font-weight: 400;
   letter-spacing: var(--theme-tracking-body);
   line-height: 1.6;
-  margin: 0.75rem 0 0;
+  margin: 0;
 }
 
 .max__image {

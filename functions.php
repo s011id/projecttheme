@@ -28,6 +28,10 @@ include( 'configure/shortcodes.php' );
 
 include( 'configure/acf.php' );
 
+// LANDING PAGE ROUTE & ASSETS
+
+include( 'configure/landing.php' );
+
 // PLUGIN SETUP
 
 include( 'configure/plugins.php' );
