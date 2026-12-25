@@ -1,4 +1,5 @@
 import './menu.js';
+import './reveal.js';
 
 class General {
 	constructor() {

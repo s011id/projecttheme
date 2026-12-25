@@ -12,6 +12,9 @@ $link = get_sub_field('life_drawing_link');
 $sign_in_page = get_page_by_path('sign-in');
 $url = $sign_in_page ? get_permalink($sign_in_page) : home_url('/sign-in/');
 $link_title = is_array($link) && !empty($link['title']) ? $link['title'] : '';
+$cta_text = $link_title ?: __('Join', 'projecttheme');
+$clean_title = $title ? preg_replace('/\s+/', ' ', trim($title)) : '';
+$cta_aria_label = $clean_title ? sprintf('%s: %s', $cta_text, $clean_title) : '';
 ?>
 <div id="life-drawing-anatomy" class="life-drawing">
   <?php if ($title) : ?>
@@ -61,8 +64,9 @@ $link_title = is_array($link) && !empty($link['title']) ? $link['title'] : '';
         class="life-drawing__link"
         href="<?php echo esc_url($url); ?>"
         target="_self"
+        <?php if ($cta_aria_label) : ?>aria-label="<?php echo esc_attr($cta_aria_label); ?>"<?php endif; ?>
       >
-        <?php echo esc_html($link_title ?: __('Join', 'projecttheme')); ?>
+        <?php echo esc_html($cta_text); ?>
       </a>
     <?php endif; ?>
   </div>

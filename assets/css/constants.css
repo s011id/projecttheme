@@ -10,6 +10,9 @@
   --theme-color-accent: rgba(30, 30, 30, 0.15);
   --theme-color-accent-2: rgba(30, 30, 30, 0.55);
   --theme-color-body: #ffffff;
+  --theme-surface-linen: #F7F5F0;
+  --theme-surface-canvas: #F3F0EA;
+  --theme-rule-subtle: rgba(20, 20, 20, 0.14);
   --theme-transition: all 0.3s ease-in-out;
 
   --theme-font-size-base: 16px;
@@ -25,6 +28,7 @@
   --theme-line-height-body: 1.5;
   --theme-line-height-heading: 1.25;
   --theme-tracking: -0.023em;
+  --theme-tracking-body: -0.008em;
   --theme-divider-width: 1.5px;
 
   --site-header-height-desktop: 88px;

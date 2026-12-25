@@ -13,7 +13,7 @@ if (!$title) {
 $default_tiers = [
   [
     'tier_name' => 'DAY PASS',
-    'tier_price' => '€ 15',
+    'tier_price' => '€15',
     'tier_description' => 'Drop-in access for a single session.',
     'tier_link' => [],
   ],
@@ -52,7 +52,7 @@ foreach ($default_tiers as $index => $default_tier) {
 }
 
 $tiers[0]['tier_name'] = 'DAY PASS';
-$tiers[0]['tier_price'] = '€ 15';
+$tiers[0]['tier_price'] = '€15';
 $tiers[1]['tier_name'] = 'MONTHLY RESIDENCY';
 $tiers[1]['tier_price'] = '€85';
 $sign_in_page = get_page_by_path('sign-in');
@@ -105,8 +105,10 @@ $sign_in_url = $sign_in_page ? get_permalink($sign_in_page) : home_url('/sign-in
                 <span><?php echo esc_html($tier['tier_name']); ?></span>
               <?php endif; ?>
               <?php if (!empty($tier['tier_price'])) : ?>
-                <span class="tiers__item-divider" aria-hidden="true">|</span>
-                <span class="tiers__item-price"><?php echo esc_html($tier['tier_price']); ?></span>
+                <span class="tiers__item-meta">
+                  <span class="tiers__item-divider" aria-hidden="true">|</span>
+                  <span class="tiers__item-price"><?php echo esc_html($tier['tier_price']); ?></span>
+                </span>
               <?php endif; ?>
             </h3>
           <?php endif; ?>

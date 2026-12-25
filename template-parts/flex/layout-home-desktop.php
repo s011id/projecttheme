@@ -20,8 +20,12 @@ $image_id = get_sub_field('background_image');
   <?php endif; ?>
 
   <?php if ($title) : ?>
-    <div class="home-desktop__content">
+    <div class="home-desktop__content cover-hero__content">
       <h1 class="home-desktop__title"><?php echo nl2br(esc_html($title)); ?></h1>
+      <div class="cover-hero__meta">
+        <p class="cover-hero__subtitle">RATELIER. TRADITIONAL PAINTING ATELIER</p>
+        <p class="cover-hero__summary">A shared physical sanctuary in Graz dedicated to classical oil painting, watercolor, and life drawing—preserving tactile craft and human brushwork away from the screen.</p>
+      </div>
     </div>
   <?php endif; ?>
 </div>

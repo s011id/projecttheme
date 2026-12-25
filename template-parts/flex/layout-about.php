@@ -6,6 +6,7 @@ $quote = get_sub_field('quote');
 $attribution = get_sub_field('attribution');
 ?>
 <div class="about-quote">
+  <h1 class="visually-hidden"><?php esc_html_e('About Ratelier', 'projecttheme'); ?></h1>
   <?php if ($quote) : ?>
     <blockquote class="about-quote__text">
       <?php echo nl2br(esc_html($quote)); ?>

@@ -30,7 +30,7 @@ $paintings = [
 ];
 ?>
 <div class="paintings-collection__list">
-  <?php foreach ($paintings as $painting) : ?>
+  <?php foreach ($paintings as $index => $painting) : ?>
     <article class="paintings-collection__item <?php echo esc_attr($painting['class']); ?>">
       <div class="paintings-collection__artwork">
         <?php if ($painting['title']) : ?>

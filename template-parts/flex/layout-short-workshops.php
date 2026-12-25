@@ -38,6 +38,9 @@ $workshops_url = $workshops_page ? get_permalink($workshops_page) : home_url('/w
   <?php foreach ($workshops as $workshop) :
     $link = is_array($workshop['link']) ? $workshop['link'] : [];
     $link_title = !empty($link['title']) ? $link['title'] : '';
+    $cta_text = $link_title ?: __('Check Courses', 'projecttheme');
+    $clean_title = !empty($workshop['title']) ? preg_replace('/\s+/', ' ', trim($workshop['title'])) : '';
+    $cta_aria_label = $clean_title ? sprintf('%s: %s', $cta_text, $clean_title) : '';
   ?>
     <article class="short-workshops__item <?php echo esc_attr($workshop['class']); ?>">
       <div class="short-workshops__content">
@@ -55,8 +58,9 @@ $workshops_url = $workshops_page ? get_permalink($workshops_page) : home_url('/w
           <a
             class="short-workshops__link"
             href="<?php echo esc_url($workshops_url . '#' . $workshop['anchor']); ?>"
+            <?php if ($cta_aria_label) : ?>aria-label="<?php echo esc_attr($cta_aria_label); ?>"<?php endif; ?>
           >
-            <?php echo esc_html($link_title ?: __('Check Courses', 'projecttheme')); ?>
+            <?php echo esc_html($cta_text); ?>
           </a>
         </div>
       </div>

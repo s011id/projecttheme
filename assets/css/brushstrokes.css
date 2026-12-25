@@ -1,0 +1,418 @@
+/*
+ * Round 6 — Monumental Cross-Subpage Brushstrokes (Maxina Musterfrau & Max Mustermann)
+ *
+ * Page-level continuous background canvas inside #main:
+ * - Zero edits to pages.css, mobile.css, header.css, footer.css, menu.css, or constants.css
+ * - 1st subpage of every page (.main_pages_desktop, .home_desktop, .workshops,
+ *   .open_atelier, .about, .sign_in), Header, and Footer remain 100% brushstroke-free
+ *   via an opaque z-index: 2 shield.
+ * - 2nd+ subpages sit transparent at z-index: 1 above the continuous z-index: 0 canvas
+ *   so each monumental stroke sweeps uninterrupted behind 2-3 subpages, paintings, photos,
+ *   and 1.5px dividers without shifting a single pixel of layout.
+ */
+
+/* ============================================================================
+ * Page-Level Canvas & Shielding Architecture
+ * ========================================================================= */
+#main:has(> .ratelier-page-brush-canvas) {
+  background-color: #ffffff;
+  position: relative;
+  isolation: isolate;
+}
+
+.ratelier-page-brush-canvas {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+.ratelier-monumental {
+  position: absolute;
+  display: block;
+  height: auto;
+  max-width: none;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Impenetrable opaque 1st-subpage shield (100% brushstroke-free) */
+#main:has(> .ratelier-page-brush-canvas) > :is(
+  .main_pages_desktop,
+  .home_desktop,
+  .workshops,
+  .open_atelier,
+  .about,
+  .sign_in
+) {
+  position: relative;
+  z-index: 2;
+}
+
+/* 2nd+ subpages & thin 1.5px separators transparent above the continuous canvas */
+#main:has(> .ratelier-page-brush-canvas) > section:not(.main_pages_desktop):not(.home_desktop):not(.workshops):not(.open_atelier):not(.about):not(.sign_in) {
+  background: transparent;
+  position: relative;
+  z-index: 1;
+}
+
+/* ============================================================================
+ * 4 Pruned Whisper-Quiet Small Accents (Blended Against #main's #FFFFFF Backdrop)
+ * No isolation: isolate on transparent sections so mix-blend-mode: multiply works!
+ * ========================================================================= */
+section.has-brush-layer {
+  position: relative;
+}
+
+section.has-brush-layer > :not(.ratelier-brush-layer) {
+  position: relative;
+  z-index: 1;
+}
+
+.ratelier-brush-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+.ratelier-brush {
+  position: absolute;
+  display: block;
+  height: auto;
+  max-width: none;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  user-select: none;
+}
+
+.ratelier-brush-layer--introduction .ratelier-brush--1 {
+  top: 14%;
+  right: 6%;
+  width: clamp(165px, 16vw, 240px);
+  opacity: 0.36;
+  transform: rotate(10deg);
+}
+
+.ratelier-brush-layer--paintings_collection .ratelier-brush--1 {
+  bottom: 7%;
+  right: 8%;
+  width: clamp(160px, 15vw, 230px);
+  opacity: 0.32;
+  transform: rotate(-7deg);
+}
+
+.ratelier-brush-layer--intro_to_workshop .ratelier-brush--1 {
+  bottom: 10%;
+  left: 5%;
+  width: clamp(190px, 19vw, 280px);
+  opacity: 0.38;
+  transform: rotate(8deg);
+}
+
+.ratelier-brush-layer--ratelier_information .ratelier-brush--1 {
+  top: 16%;
+  left: 6%;
+  width: clamp(185px, 18vw, 270px);
+  opacity: 0.40;
+  transform: rotate(-14deg);
+}
+
+/* ============================================================================
+ * A. DESKTOP (>= 992px) — 8 Unique Monumental Cross-Subpage Strokes (2 Per Page)
+ * ========================================================================= */
+
+/* HOME (mainH = 9711px; hero shield 0-9.3%) */
+.ratelier-page-brush-canvas--home .ratelier-monumental--maxina {
+  top: 16.5%;
+  left: -7.5%;
+  width: clamp(800px, 70vw, 1140px);
+  opacity: 0.44;
+}
+
+.ratelier-page-brush-canvas--home .ratelier-monumental--max {
+  top: 57.5%;
+  right: -7%;
+  width: clamp(800px, 70vw, 1140px);
+  opacity: 0.44;
+}
+
+.ratelier-page-brush-canvas--home .ratelier-monumental--r7-short {
+  top: 41.5%;
+  left: 11%;
+  width: clamp(330px, 29vw, 450px);
+  opacity: 0.48;
+}
+
+/* WORKSHOPS (mainH = 10362px; hero shield 0-8.7%) */
+.ratelier-page-brush-canvas--workshops .ratelier-monumental--max {
+  top: 32%;
+  right: -4%;
+  width: clamp(800px, 72vw, 1180px);
+  opacity: 0.50;
+}
+
+.ratelier-page-brush-canvas--workshops .ratelier-monumental--maxina {
+  top: 79.5%;
+  left: -7%;
+  width: clamp(720px, 60vw, 980px);
+  opacity: 0.46;
+}
+
+.ratelier-page-brush-canvas--workshops .ratelier-monumental--r7-mid {
+  top: 62%;
+  left: 3%;
+  width: clamp(330px, 29vw, 450px);
+  opacity: 0.48;
+}
+
+/* OPEN ATELIER (mainH = 2906px; hero shield 0-31.0%) */
+.ratelier-page-brush-canvas--open-atelier .ratelier-monumental--maxina {
+  top: 32%;
+  right: -4%;
+  width: clamp(560px, 48vw, 780px);
+  opacity: 0.54;
+}
+
+.ratelier-page-brush-canvas--open-atelier .ratelier-monumental--max {
+  top: 53.5%;
+  left: -6%;
+  width: clamp(560px, 48vw, 780px);
+  opacity: 0.48;
+}
+
+/* ABOUT (mainH = 6883px; 1st quote shield 0-13.1%) */
+.ratelier-page-brush-canvas--about .ratelier-monumental--maxina {
+  top: 23.5%;
+  left: -3%;
+  width: clamp(620px, 54vw, 880px);
+  opacity: 0.56;
+}
+
+.ratelier-page-brush-canvas--about .ratelier-monumental--max {
+  top: 47.5%;
+  right: -6.5%;
+  width: clamp(760px, 66vw, 1060px);
+  opacity: 0.48;
+}
+
+/* ============================================================================
+ * B. TABLET (768px - 991px)
+ * Pulled slightly outward so stacked tablet typography stays crystal-clear
+ * ========================================================================= */
+@media (min-width: 768px) and (max-width: 991px) {
+  .ratelier-page-brush-canvas--home .ratelier-monumental--maxina {
+    top: 17%;
+    left: -9%;
+    width: clamp(500px, 68vw, 680px);
+    opacity: 0.42;
+  }
+
+  .ratelier-page-brush-canvas--home .ratelier-monumental--max {
+    top: 58%;
+    right: -9%;
+    width: clamp(500px, 68vw, 680px);
+    opacity: 0.40;
+  }
+
+  .ratelier-page-brush-canvas--home .ratelier-monumental--r7-short {
+    top: 43%;
+    left: -4%;
+    width: clamp(230px, 31vw, 310px);
+    opacity: 0.38;
+  }
+
+  .ratelier-page-brush-canvas--workshops .ratelier-monumental--max {
+    top: 33%;
+    right: -8%;
+    width: clamp(500px, 68vw, 680px);
+    opacity: 0.40;
+  }
+
+  .ratelier-page-brush-canvas--workshops .ratelier-monumental--maxina {
+    top: 75%;
+    left: -8%;
+    width: clamp(460px, 62vw, 620px);
+    opacity: 0.42;
+  }
+
+  .ratelier-page-brush-canvas--workshops .ratelier-monumental--r7-mid {
+    top: 59%;
+    left: -4%;
+    width: clamp(230px, 31vw, 310px);
+    opacity: 0.38;
+  }
+
+  .ratelier-page-brush-canvas--open-atelier .ratelier-monumental--maxina {
+    top: 40%;
+    right: -12%;
+    width: clamp(440px, 58vw, 580px);
+    opacity: 0.34;
+  }
+
+  .ratelier-page-brush-canvas--open-atelier .ratelier-monumental--max {
+    top: 56%;
+    left: -10%;
+    width: clamp(440px, 58vw, 580px);
+    opacity: 0.34;
+  }
+
+  .ratelier-page-brush-canvas--about .ratelier-monumental--maxina {
+    top: 27%;
+    left: -7%;
+    width: clamp(440px, 58vw, 580px);
+    opacity: 0.44;
+  }
+
+  .ratelier-page-brush-canvas--about .ratelier-monumental--max {
+    top: 52%;
+    right: -8%;
+    width: clamp(480px, 64vw, 640px);
+    opacity: 0.42;
+  }
+
+  .ratelier-brush-layer--paintings_collection .ratelier-brush--1 {
+    right: 3%;
+    opacity: 0.26;
+  }
+}
+
+/* ============================================================================
+ * C. MOBILE (<= 767px)
+ * All 8 sweep across 2+ subpages along outer flanks; calm WCAG-safe opacity
+ * ========================================================================= */
+@media (max-width: 767px) {
+  /* Hide 3 of 4 small accents on mobile; keep only quiet About RATELIER wisp */
+  .ratelier-brush-layer--introduction .ratelier-brush--1,
+  .ratelier-brush-layer--paintings_collection .ratelier-brush--1,
+  .ratelier-brush-layer--intro_to_workshop .ratelier-brush--1 {
+    display: none;
+  }
+
+  .ratelier-brush-layer--ratelier_information .ratelier-brush--1 {
+    top: 7%;
+    left: -5%;
+    width: clamp(120px, 38vw, 160px);
+    opacity: 0.28;
+  }
+
+  /* 8 Monumental Strokes Mobile */
+  .ratelier-page-brush-canvas--home .ratelier-monumental--maxina {
+    top: 18%;
+    left: -14%;
+    width: clamp(320px, 90vw, 440px);
+    opacity: 0.32;
+  }
+
+  .ratelier-page-brush-canvas--home .ratelier-monumental--max {
+    top: 58%;
+    right: -14%;
+    width: clamp(320px, 90vw, 440px);
+    opacity: 0.30;
+  }
+
+  .ratelier-page-brush-canvas--home .ratelier-monumental--r7-short {
+    top: 45%;
+    left: -8%;
+    width: clamp(165px, 44vw, 220px);
+    opacity: 0.30;
+  }
+
+  .ratelier-page-brush-canvas--workshops .ratelier-monumental--max {
+    top: 33%;
+    right: -14%;
+    width: clamp(320px, 90vw, 440px);
+    opacity: 0.30;
+  }
+
+  .ratelier-page-brush-canvas--workshops .ratelier-monumental--maxina {
+    top: 76%;
+    left: -14%;
+    width: clamp(300px, 84vw, 420px);
+    opacity: 0.32;
+  }
+
+  .ratelier-page-brush-canvas--workshops .ratelier-monumental--r7-mid {
+    top: 58%;
+    left: -8%;
+    width: clamp(165px, 44vw, 220px);
+    opacity: 0.30;
+  }
+
+  .ratelier-page-brush-canvas--open-atelier .ratelier-monumental--maxina {
+    top: 30%;
+    right: -14%;
+    width: clamp(300px, 82vw, 410px);
+    opacity: 0.32;
+  }
+
+  .ratelier-page-brush-canvas--open-atelier .ratelier-monumental--max {
+    top: 55%;
+    left: -16%;
+    width: clamp(300px, 82vw, 410px);
+    opacity: 0.28;
+  }
+
+  .ratelier-page-brush-canvas--about .ratelier-monumental--maxina {
+    top: 26%;
+    left: -12%;
+    width: clamp(290px, 80vw, 400px);
+    opacity: 0.34;
+  }
+
+  .ratelier-page-brush-canvas--about .ratelier-monumental--max {
+    top: 58%;
+    right: -14%;
+    width: clamp(320px, 88vw, 430px);
+    opacity: 0.32;
+  }
+}
+
+/* ============================================================================
+ * D. ULTRA-THIN (<= 389px, 320px reference)
+ * Cap monumental opacity to 0.25 and nudge 2% further outward for clean reading
+ * ========================================================================= */
+@media (max-width: 389px) {
+  #main .ratelier-page-brush-canvas .ratelier-monumental {
+    opacity: 0.25;
+  }
+
+  .ratelier-page-brush-canvas--home .ratelier-monumental--maxina,
+  .ratelier-page-brush-canvas--workshops .ratelier-monumental--maxina {
+    left: -16%;
+  }
+
+  .ratelier-page-brush-canvas--open-atelier .ratelier-monumental--max {
+    left: -18%;
+  }
+
+  .ratelier-page-brush-canvas--about .ratelier-monumental--maxina {
+    left: -14%;
+  }
+
+  .ratelier-page-brush-canvas--home .ratelier-monumental--r7-short {
+    left: -10%;
+  }
+
+  .ratelier-page-brush-canvas--workshops .ratelier-monumental--r7-mid {
+    top: 56.5%;
+    left: -10%;
+  }
+
+  .ratelier-page-brush-canvas--home .ratelier-monumental--max,
+  .ratelier-page-brush-canvas--workshops .ratelier-monumental--max,
+  .ratelier-page-brush-canvas--open-atelier .ratelier-monumental--maxina,
+  .ratelier-page-brush-canvas--about .ratelier-monumental--max {
+    right: -16%;
+  }
+
+  .ratelier-brush-layer--ratelier_information .ratelier-brush--1 {
+    scale: 0.85;
+    opacity: 0.24;
+  }
+}

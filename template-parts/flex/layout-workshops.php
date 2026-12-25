@@ -20,8 +20,12 @@ $image_id = get_sub_field('background_image');
   <?php endif; ?>
 
   <?php if ($title) : ?>
-    <div class="workshops__content">
+    <div class="workshops__content cover-hero__content">
       <h1 class="workshops__title"><?php echo nl2br(esc_html($title)); ?></h1>
+      <div class="cover-hero__meta">
+        <p class="cover-hero__subtitle">RATELIER. CLASSICAL WORKSHOPS</p>
+        <p class="cover-hero__summary">Structured multi-week courses and weekend intensives rooted in pigment mixing, chiaroscuro value control, luminous watercolor glazes, and living anatomy.</p>
+      </div>
     </div>
   <?php endif; ?>
 </div>

@@ -24,7 +24,7 @@
   align-items: center;
   min-height: 44px;
   font-family: var(--theme-font-inter);
-  font-size: clamp(1rem, 1.67vw, 1.5rem);
+  font-size: clamp(0.9375rem, 1.25vw, 1.125rem);
   font-weight: 500;
   letter-spacing: var(--theme-tracking);
   line-height: 1.5;
@@ -41,13 +41,9 @@
   font-weight: 500;
   color: var(--theme-color-primary);
   text-decoration: none;
-  padding: 0.4rem 0.75rem;
-  border-radius: 4px;
-  transition: var(--theme-transition);
-}
-
-#menu-footer li a:hover {
-  background-color: var(--theme-color-accent);
+  padding: 0.4rem 0.5rem;
+  border-radius: 0;
+  transition: text-decoration-color 0.2s ease, color 0.2s ease;
 }
 
 #site-navigation .main-menu li > a::after {
@@ -115,20 +111,28 @@
     transition: background-color 0.2s ease, color 0.2s ease;
   }
 
-  .menu-toggle:hover,
   .menu-toggle:active {
     background-color: rgba(20, 20, 20, 0.07);
   }
 
-  body:has(#main > .main_pages_desktop) header.site-header:not(.is-scrolled):not(.is-menu-open) .menu-toggle:hover,
   body:has(#main > .main_pages_desktop) header.site-header:not(.is-scrolled):not(.is-menu-open) .menu-toggle:active,
-  body:has(#main > .home_desktop) header.site-header:not(.is-scrolled):not(.is-menu-open) .menu-toggle:hover,
   body:has(#main > .home_desktop) header.site-header:not(.is-scrolled):not(.is-menu-open) .menu-toggle:active,
-  body:has(#main > .workshops) header.site-header:not(.is-scrolled):not(.is-menu-open) .menu-toggle:hover,
   body:has(#main > .workshops) header.site-header:not(.is-scrolled):not(.is-menu-open) .menu-toggle:active,
-  body:has(#main > .open_atelier) header.site-header:not(.is-scrolled):not(.is-menu-open) .menu-toggle:hover,
   body:has(#main > .open_atelier) header.site-header:not(.is-scrolled):not(.is-menu-open) .menu-toggle:active {
     background-color: rgba(255, 255, 255, 0.14);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .menu-toggle:hover {
+      background-color: rgba(20, 20, 20, 0.07);
+    }
+
+    body:has(#main > .main_pages_desktop) header.site-header:not(.is-scrolled):not(.is-menu-open) .menu-toggle:hover,
+    body:has(#main > .home_desktop) header.site-header:not(.is-scrolled):not(.is-menu-open) .menu-toggle:hover,
+    body:has(#main > .workshops) header.site-header:not(.is-scrolled):not(.is-menu-open) .menu-toggle:hover,
+    body:has(#main > .open_atelier) header.site-header:not(.is-scrolled):not(.is-menu-open) .menu-toggle:hover {
+      background-color: rgba(255, 255, 255, 0.14);
+    }
   }
 
   .menu-toggle:focus-visible {
@@ -280,6 +284,18 @@
   body.admin-bar header.site-header.is-scrolled #site-navigation .menu-backdrop {
     top: 0;
     max-height: 100svh;
+  }
+}
+
+@media (max-width: 767px) and (max-height: 450px) {
+  #site-navigation .main-menu-container {
+    padding: 84px clamp(20px, 8.2vw, 32px) 20px;
+  }
+
+  #site-navigation .main-menu li a {
+    font-size: 18px;
+    min-height: 44px;
+    padding: 6px 0;
   }
 }
 

@@ -56,3 +56,27 @@
   color: var(--theme-color-accent-2); /* 55% #1E1E1E */
   pointer-events: none;
 }
+
+/*** Subtle Gallery Fade-In Reveal ***/
+
+html.js-reveal-ready [data-reveal] {
+  opacity: 0;
+  will-change: opacity;
+}
+
+html.js-reveal-ready [data-reveal="visible"] {
+  opacity: 1;
+  transition: opacity 0.9s ease;
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js-reveal-ready [data-reveal],
+  html.js-reveal-ready [data-reveal="visible"] {
+    opacity: 1;
+    transition: none;
+    transition-delay: 0ms;
+    will-change: auto;
+  }
+}

@@ -24,6 +24,9 @@ $images = [
   ],
 ];
 $link_title = is_array($link) && !empty($link['title']) ? $link['title'] : '';
+$cta_text = $link_title ?: __('Join', 'projecttheme');
+$clean_title = $title ? preg_replace('/\s+/', ' ', trim($title)) : '';
+$cta_aria_label = $clean_title ? sprintf('%s: %s', $cta_text, $clean_title) : '';
 ?>
 <div id="chiaroscuro-light-control" class="chiaroscuro">
   <div class="chiaroscuro__gallery">
@@ -62,8 +65,9 @@ $link_title = is_array($link) && !empty($link['title']) ? $link['title'] : '';
           class="chiaroscuro__link"
           href="<?php echo esc_url($url); ?>"
           target="_self"
+          <?php if ($cta_aria_label) : ?>aria-label="<?php echo esc_attr($cta_aria_label); ?>"<?php endif; ?>
         >
-          <?php echo esc_html($link_title ?: __('Join', 'projecttheme')); ?>
+          <?php echo esc_html($cta_text); ?>
         </a>
       <?php endif; ?>
     </div>

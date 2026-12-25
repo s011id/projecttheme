@@ -2,7 +2,7 @@
   <div class="footer-inner">
     <div class="footer-brand">
       <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="footer-logo">
-       <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/logo.svg' ); ?>" alt="<?php bloginfo( 'name' ); ?>">
+       <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/logo.svg' ); ?>" alt="">
         <span class="footer-wordmark">RATELIER</span>
       </a>
     </div>

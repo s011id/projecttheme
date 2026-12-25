@@ -2,7 +2,7 @@
  * Footer
  */
 .site-footer {
-  background-color: var(--theme-color-body);
+  background-color: #ffffff;
   border: 0;
   border-top: var(--theme-divider-width) solid #141414;
   box-sizing: border-box;
@@ -14,7 +14,7 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: clamp(2.5rem, 4.5vw, 4rem);
+  gap: clamp(2.5rem, 4.5vw, 3.5rem);
 }
 
 .footer-inner {
@@ -63,17 +63,23 @@
   font-size: 24px;
   letter-spacing: var(--theme-tracking);
   line-height: 1.5;
-  color: rgba(0, 0, 0, 0.8);
+  color: #141414;
 }
 
 .footer-hours p,
 .footer-contact p {
   font-family: var(--theme-font-inter);
-  font-weight: 500;
-  font-size: clamp(1rem, 1.55vw, 1.5rem);
-  letter-spacing: var(--theme-tracking);
-  line-height: 1.5;
-  margin: 0 0 16px;
+  font-weight: 400;
+  font-size: clamp(0.9375rem, 1.05vw, 1.0625rem);
+  letter-spacing: var(--theme-tracking-body);
+  line-height: 1.55;
+  color: #141414;
+  margin: 0 0 12px;
+}
+
+.footer-hours p {
+  color: rgba(20, 20, 20, 0.78);
+  font-variant-numeric: tabular-nums;
 }
 
 .footer-hours p:last-child,
@@ -88,7 +94,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: 6px;
 }
 
 .footer-nav #menu-footer li a {
@@ -98,18 +104,21 @@
   min-height: 44px;
   font-family: var(--theme-font-inter);
   font-weight: 500;
-  font-size: clamp(1rem, 1.55vw, 1.5rem);
-  letter-spacing: var(--theme-tracking);
+  font-size: clamp(0.9375rem, 1.05vw, 1.0625rem);
+  letter-spacing: var(--theme-tracking-body);
   line-height: 1.5;
   color: #141414;
-  text-decoration: none;
-  padding: 0.25rem 0.75rem;
-  border-radius: 4px;
-  transition: var(--theme-transition);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0;
+  transition: text-decoration-color 0.2s ease, color 0.2s ease;
 }
 
-.footer-nav #menu-footer li a:hover {
-  background-color: var(--theme-color-accent);
+.footer-nav #menu-footer li a:focus-visible {
+  text-decoration-color: #141414;
 }
 
 .footer-contact a {
@@ -117,31 +126,48 @@
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  padding: 0.2rem 0.5rem;
-  border-radius: 4px;
+  padding: 0.2rem 0.25rem;
+  border-radius: 0;
   color: #141414;
   overflow-wrap: anywhere;
-  text-decoration: none;
-  transition: var(--theme-transition);
+  text-decoration: underline;
+  text-decoration-color: rgba(20, 20, 20, 0.38);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.2s ease, color 0.2s ease;
 }
 
-.footer-contact a:hover {
-  background-color: var(--theme-color-accent);
+.footer-contact a:focus-visible {
+  text-decoration-color: #141414;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .footer-nav #menu-footer li a:hover {
+    background-color: transparent;
+    text-decoration-color: #141414;
+  }
+
+  .footer-contact a:hover {
+    background-color: transparent;
+    text-decoration-color: #141414;
+  }
 }
 
 .footer-bottom {
+  border-top: 1px solid rgba(20, 20, 20, 0.12);
   max-width: 1342px;
   width: 100%;
   margin: 0 auto;
+  padding-top: 1.75rem;
 }
 
 .footer-bottom p {
   font-family: var(--theme-font-inter);
-  font-weight: 500;
-  font-size: clamp(1rem, 1.55vw, 1.5rem);
-  letter-spacing: var(--theme-tracking);
-  line-height: 1.5;
-  color: #141414;
+  font-weight: 400;
+  font-size: 0.875rem;
+  letter-spacing: var(--theme-tracking-body);
+  line-height: 1.6;
+  color: rgba(20, 20, 20, 0.70);
   margin: 0;
 }
 
@@ -153,7 +179,7 @@
     box-sizing: border-box;
     gap: 32px;
     min-height: 0;
-    padding: 32px 16px;
+    padding: 40px var(--mobile-gutter, clamp(24px, 7.5vw, 32px)) 36px;
     margin-top: 0;
     text-align: center;
   }
@@ -195,9 +221,6 @@
 
   .footer-hours p,
   .footer-contact p {
-    font-size: clamp(1rem, 5vw, 1.25rem);
-    letter-spacing: var(--theme-tracking);
-    line-height: 1.5;
     margin: 0;
   }
 
@@ -214,7 +237,7 @@
 
   .footer-contact a {
     min-height: 44px;
-    padding: 6px 12px;
+    padding: 6px 10px;
   }
 
   .footer-nav #menu-footer {
@@ -226,19 +249,18 @@
     align-items: center;
     justify-content: center;
     min-height: 44px;
-    font-size: clamp(1rem, 5vw, 1.25rem);
-    letter-spacing: var(--theme-tracking);
-    line-height: 1.5;
     padding: 6px 12px;
   }
 
   .footer-bottom {
     max-width: 550px;
+    padding-top: 1.5rem;
   }
+}
 
-  .footer-bottom p {
-    font-size: clamp(1rem, 5vw, 1.25rem);
-    letter-spacing: var(--theme-tracking);
-    line-height: 1.5;
+@media (prefers-reduced-motion: reduce) {
+  .footer-nav #menu-footer li a,
+  .footer-contact a {
+    transition: none;
   }
 }
