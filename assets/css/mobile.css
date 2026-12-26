@@ -220,6 +220,11 @@
     max-width: 300px;
   }
 
+  .short-workshops__footer-cta {
+    margin-top: 3rem;
+    padding-inline: var(--mobile-gutter);
+  }
+
   /* MADE IN RATELIER (238:951) */
   .made_in_ratelier > .container-lg,
   .made_in_ratelier > .container,
@@ -306,6 +311,11 @@
     padding-inline: var(--mobile-gutter);
     text-align: left;
     width: 100%;
+  }
+
+  .paintings-collection__cta {
+    margin-top: 3.25rem;
+    padding-inline: var(--mobile-gutter);
   }
 
   /* -------------------------------------------------------------------------
@@ -781,6 +791,15 @@
     text-align: center;
   }
 
+  .sign-in__context {
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .sign-in__demo-note {
+    text-align: center;
+  }
+
   .sign-in #loginform {
     align-items: center;
     gap: 2rem;
@@ -872,12 +891,6 @@
 }
 
 @media (max-height: 480px) {
-  .home-desktop::after,
-  .workshops-hero::after,
-  .open-atelier::after {
-    display: none;
-  }
-
   .sign_in {
     padding-top: calc(var(--site-header-height-mobile) + 1rem) !important;
     padding-bottom: 1.5rem !important;

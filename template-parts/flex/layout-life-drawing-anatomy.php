@@ -10,7 +10,11 @@ $instructor = get_sub_field('life_drawing_instructor');
 $schedule = get_sub_field('life_drawing_schedule');
 $link = get_sub_field('life_drawing_link');
 $sign_in_page = get_page_by_path('sign-in');
-$url = $sign_in_page ? get_permalink($sign_in_page) : home_url('/sign-in/');
+$url = add_query_arg(
+  'course',
+  'life-drawing-anatomy',
+  $sign_in_page ? get_permalink($sign_in_page) : home_url('/sign-in/')
+);
 $link_title = is_array($link) && !empty($link['title']) ? $link['title'] : '';
 $cta_text = $link_title ?: __('Join', 'projecttheme');
 $clean_title = $title ? preg_replace('/\s+/', ' ', trim($title)) : '';

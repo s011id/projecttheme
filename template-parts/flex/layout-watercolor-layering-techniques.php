@@ -8,7 +8,11 @@ $instructor = get_sub_field('watercolor_instructor');
 $schedule = get_sub_field('watercolor_schedule');
 $link = get_sub_field('watercolor_link');
 $sign_in_page = get_page_by_path('sign-in');
-$url = $sign_in_page ? get_permalink($sign_in_page) : home_url('/sign-in/');
+$url = add_query_arg(
+  'course',
+  'watercolor-layering-techniques',
+  $sign_in_page ? get_permalink($sign_in_page) : home_url('/sign-in/')
+);
 $images = [
   [
     'id' => get_sub_field('watercolor_image_one'),

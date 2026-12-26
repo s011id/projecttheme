@@ -32,6 +32,10 @@ include( 'configure/acf.php' );
 
 include( 'configure/landing.php' );
 
+// SUBMIT ARTWORK ROUTE & NAV INJECTION
+
+include( 'configure/submit.php' );
+
 // PLUGIN SETUP
 
 include( 'configure/plugins.php' );

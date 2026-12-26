@@ -8,7 +8,11 @@ $instructor = get_sub_field('chiaroscuro_instructor');
 $schedule = get_sub_field('chiaroscuro_schedule');
 $link = get_sub_field('chiaroscuro_link');
 $sign_in_page = get_page_by_path('sign-in');
-$url = $sign_in_page ? get_permalink($sign_in_page) : home_url('/sign-in/');
+$url = add_query_arg(
+  'course',
+  'chiaroscuro-light-control',
+  $sign_in_page ? get_permalink($sign_in_page) : home_url('/sign-in/')
+);
 $images = [
   [
     'id' => get_sub_field('chiaroscuro_image_one'),

@@ -38,6 +38,10 @@ function projecttheme_render_page_brush_canvas(string $page_key): void {
             'maxina'   => ['file' => 'r6-about-maxina.png',         'w' => 2400, 'h' => 6508],
             'max'      => ['file' => 'r6-about-max.png',            'w' => 2400, 'h' => 4682],
         ],
+        'submit' => [
+            'maxina'   => ['file' => 'r16-submit-maxina.png',       'w' => 2400, 'h' => 6010],
+            'max'      => ['file' => 'r16-submit-max.png',          'w' => 2400, 'h' => 4924],
+        ],
     ];
 
     if (!isset($pages[$page_key])) {
@@ -49,7 +53,11 @@ function projecttheme_render_page_brush_canvas(string $page_key): void {
 
     echo '<div class="ratelier-page-brush-canvas ratelier-page-brush-canvas--' . esc_attr($page_key) . '" aria-hidden="true">';
     foreach ($pages[$page_key] as $artist => $meta) {
-        $file = $meta['file'];
+        $file      = $meta['file'];
+        $webp_file = preg_replace('/\.png$/i', '.webp', $file);
+        if ($webp_file && file_exists($base_path . $webp_file)) {
+            $file = $webp_file;
+        }
         $path = $base_path . $file;
         $ver  = file_exists($path) ? '?v=' . filemtime($path) : '';
         $src  = $base_uri . $file . $ver;
@@ -63,7 +71,7 @@ function projecttheme_render_page_brush_canvas(string $page_key): void {
             }
         }
 
-        echo '<img class="ratelier-monumental ratelier-monumental--' . esc_attr($artist) . '" src="' . esc_url($src) . '" width="' . $w . '" height="' . $h . '" alt="" loading="lazy" decoding="async" draggable="false">';
+        echo '<img class="ratelier-monumental ratelier-monumental--' . esc_attr($artist) . '" src="' . esc_url($src) . '" width="' . $w . '" height="' . $h . '" alt="" loading="eager" decoding="sync" draggable="false">';
     }
     echo '</div>';
 }
@@ -95,7 +103,7 @@ function projecttheme_render_brushstroke_layer(string $name, array $strokes): vo
         $size_attr = $dims ? ' width="' . (int) $dims[0] . '" height="' . (int) $dims[1] . '"' : '';
         $pale_class = ($file === 'brush-little-wisp-botanical.png' || $file === 'brush-long-vertical-feather.png') ? ' ratelier-brush--pale' : '';
 
-        echo '<img class="ratelier-brush ratelier-brush--' . (int) $n . $pale_class . '" src="' . esc_url($src) . '"' . $size_attr . ' alt="" loading="lazy" decoding="async" draggable="false">';
+        echo '<img class="ratelier-brush ratelier-brush--' . (int) $n . $pale_class . '" src="' . esc_url($src) . '"' . $size_attr . ' alt="" loading="eager" decoding="sync" draggable="false">';
     }
     echo '</div>';
 }

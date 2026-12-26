@@ -18,6 +18,70 @@
         : null;
     var isReduced = Boolean(reducedQuery && reducedQuery.matches);
 
+    var fineHoverQuery =
+      typeof window.matchMedia === 'function'
+        ? window.matchMedia('(hover: hover) and (pointer: fine)')
+        : null;
+    var canHover = Boolean(fineHoverQuery && fineHoverQuery.matches);
+
+    var decodedCount = 0;
+
+    function decodeHoverImage(img) {
+      if (!img || img.getAttribute('data-hover-decoded') === '1') return;
+      img.setAttribute('data-hover-decoded', '1');
+      if (typeof img.decode === 'function') {
+        img.decode().then(
+          function () {
+            decodedCount += 1;
+          },
+          function () {}
+        );
+      } else {
+        decodedCount += 1;
+      }
+    }
+
+    function hydrateContainerImages(root) {
+      if (!canHover || !root) return;
+      var imgs = root.querySelectorAll('img[data-hover-src]');
+      for (var i = 0; i < imgs.length; i++) {
+        var img = imgs[i];
+        var nextSrc = img.getAttribute('data-hover-src');
+        if (nextSrc && !img.getAttribute('src')) {
+          img.setAttribute('src', nextSrc);
+        }
+        if (img.getAttribute('src')) {
+          decodeHoverImage(img);
+        }
+      }
+    }
+
+    function scheduleDesktopHoverHydration() {
+      if (!canHover) return;
+      var run = function () {
+        hydrateContainerImages(document);
+      };
+      if (document.readyState === 'complete') {
+        if (typeof window.requestIdleCallback === 'function') {
+          window.requestIdleCallback(run, { timeout: 600 });
+        } else {
+          window.setTimeout(run, 120);
+        }
+      } else {
+        window.addEventListener(
+          'load',
+          function () {
+            if (typeof window.requestIdleCallback === 'function') {
+              window.requestIdleCallback(run, { timeout: 600 });
+            } else {
+              window.setTimeout(run, 120);
+            }
+          },
+          { once: true, passive: true }
+        );
+      }
+    }
+
     var rows = rowEls
       .map(function (el) {
         var track = el.querySelector('.landing__track');
@@ -28,6 +92,7 @@
 
         var dir = parseFloat(el.getAttribute('data-direction')) < 0 ? -1 : 1;
         var baseSpeed = Math.max(10, parseFloat(el.getAttribute('data-speed')) || 36);
+        var initPx = parseFloat(el.getAttribute('data-init-px'));
         var initialPhase = parseFloat(el.getAttribute('data-offset')) || 0;
 
         var state = {
@@ -40,6 +105,7 @@
           targetSpeed: isReduced ? 0 : baseSpeed,
           groupWidth: 0,
           offset: 0,
+          initPx: isNaN(initPx) ? null : initPx,
           phase: initialPhase,
           hovered: false,
           focused: false,
@@ -57,6 +123,7 @@
 
         el.addEventListener('pointerenter', function (e) {
           if (e.pointerType === 'touch') return;
+          hydrateContainerImages(el);
           state.hovered = true;
           updateTarget();
         });
@@ -67,6 +134,7 @@
         });
 
         el.addEventListener('focusin', function () {
+          hydrateContainerImages(el);
           state.focused = true;
           updateTarget();
         });
@@ -104,7 +172,10 @@
 
       if (!state.initialized) {
         state.groupWidth = width;
-        state.offset = wrapOffset(-(state.phase * width), width);
+        state.offset =
+          state.initPx !== null
+            ? wrapOffset(-state.initPx, width)
+            : wrapOffset(-(state.phase * width), width);
         state.initialized = true;
       } else if (Math.abs(width - state.groupWidth) > 0.5) {
         var prevPhase = state.groupWidth > 0 ? -state.offset / state.groupWidth : state.phase;
@@ -168,6 +239,7 @@
     }
 
     measureAll();
+    scheduleDesktopHoverHydration();
     if (!isReduced) {
       startLoop();
     }
@@ -208,6 +280,10 @@
         }
       });
     }
+
+    window.__ratelierHoverDecoded = function () {
+      return decodedCount;
+    };
 
     window.__ratelierLandingState = function () {
       return rows.map(function (s) {

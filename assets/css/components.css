@@ -59,24 +59,59 @@
 
 /*** Subtle Gallery Fade-In Reveal ***/
 
+@keyframes ratelierCoverFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Pure CSS Frame-0 cover text fade-in (zero 1->0->1 JS flash; cover photography stays solid) */
+.home-desktop__title,
+.workshops__title,
+.open-atelier__title,
+.submit-cover__title,
+.about-quote__text,
+.sign-in__heading-column {
+  animation: ratelierCoverFadeIn 0.9s ease 0.06s both;
+}
+
+.cover-hero__meta,
+.about-quote__attribution,
+.sign-in__form-wrap {
+  animation: ratelierCoverFadeIn 0.9s ease 0.2s both;
+}
+
 html.js-reveal-ready [data-reveal] {
   opacity: 0;
-  will-change: opacity;
 }
 
 html.js-reveal-ready [data-reveal="visible"] {
   opacity: 1;
   transition: opacity 0.9s ease;
   transition-delay: var(--reveal-delay, 0ms);
-  will-change: auto;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .home-desktop__title,
+  .workshops__title,
+  .open-atelier__title,
+  .submit-cover__title,
+  .about-quote__text,
+  .sign-in__heading-column,
+  .cover-hero__meta,
+  .about-quote__attribution,
+  .sign-in__form-wrap {
+    animation: none;
+    opacity: 1;
+  }
+
   html.js-reveal-ready [data-reveal],
   html.js-reveal-ready [data-reveal="visible"] {
     opacity: 1;
     transition: none;
     transition-delay: 0ms;
-    will-change: auto;
   }
 }

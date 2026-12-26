@@ -1,0 +1,873 @@
+/*
+ * Submit Artwork for Studio Critique (/submit/)
+ * Enqueued exclusively on the /submit/ route via configure/submit.php.
+ *
+ * 3-Subpage Editorial Architecture:
+ *   1. .submit-cover — exact 1:1 DNA of Home, Workshops, and Open Atelier dark photo covers
+ *   2. .submit-intro — exact 1:1 DNA of Workshops' .intro_to_workshop statement + disclaimer
+ *   3. .submit-page  — interactive 2-column dropzone + critique form & confirmation card
+ */
+
+/* ============================================================================
+ * Subpage 1: Full-Screen Dark Photo Cover (1:1 Parity with Home/Workshops/Open Atelier)
+ * ========================================================================= */
+.submit-cover {
+  background-color: #242822;
+  box-sizing: border-box;
+  color: #ffffff;
+  height: calc(100vh - var(--wp-admin-bar-height));
+  height: calc(100svh - var(--wp-admin-bar-height));
+  margin: 0;
+  max-height: none;
+  min-height: max(520px, calc(100svh - var(--wp-admin-bar-height)));
+  overflow: hidden;
+  padding: 0 !important;
+  position: relative;
+  width: 100%;
+}
+
+.submit-cover__hero {
+  display: grid;
+  height: 100%;
+  min-height: inherit;
+  place-items: center;
+  position: relative;
+  width: 100%;
+}
+
+.submit-cover__background,
+.submit-cover__background::after {
+  inset: 0;
+  position: absolute;
+}
+
+.submit-cover__background::after {
+  background: linear-gradient(
+    to bottom,
+    rgba(15, 17, 13, 0.74) 0%,
+    rgba(15, 17, 13, 0.66) 50%,
+    rgba(15, 17, 13, 0.76) 100%
+  );
+  content: "";
+  pointer-events: none;
+}
+
+.submit-cover__image {
+  display: block;
+  filter: none;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 52%;
+  width: 100%;
+}
+
+.submit-cover__content {
+  box-sizing: border-box;
+  margin: 0 auto;
+  max-width: 100%;
+  padding: calc(var(--site-header-height-desktop) + clamp(3.5rem, 8svh, 6.5rem)) clamp(1.5rem, 8.5vw, 8.5rem) clamp(4.5rem, 8svh, 6.5rem);
+  position: relative;
+  text-align: left;
+  width: 100%;
+  z-index: 1;
+}
+
+.submit-cover__title {
+  color: #ffffff;
+  font-family: var(--theme-font-bodonimoda);
+  font-size: clamp(2.625rem, 5.8vw, 5.75rem);
+  font-weight: 700;
+  letter-spacing: var(--theme-tracking);
+  line-height: 1.08;
+  margin: 0 0 clamp(1.25rem, 2.2vw, 1.85rem);
+  max-width: 980px;
+  overflow-wrap: break-word;
+  text-align: left;
+  text-wrap: balance;
+}
+
+/* ============================================================================
+ * Subpage 2: Full-Screen Workshops-Style Intro + Image-Sending Warning
+ * ========================================================================= */
+.submit-intro {
+  align-items: center;
+  background-color: transparent;
+  box-sizing: border-box;
+  color: #141414;
+  display: flex;
+  justify-content: center;
+  min-height: calc(100vh - var(--wp-admin-bar-height));
+  min-height: calc(100svh - var(--wp-admin-bar-height));
+  padding: calc(var(--site-header-height-desktop) + clamp(2.5rem, 5svh, 4.5rem)) clamp(1.5rem, 4.4vw, 3rem) clamp(3.5rem, 7svh, 6rem);
+  width: 100%;
+}
+
+.submit-intro__inner {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2rem, 3.5vw, 3.125rem);
+  margin-inline: auto;
+  max-width: 1080px;
+  width: 100%;
+}
+
+.submit-intro__statement {
+  color: #141414;
+  font-family: var(--theme-font-inter);
+  font-size: clamp(1.5rem, 2.78vw, 2.5rem);
+  font-weight: 500;
+  letter-spacing: var(--theme-tracking);
+  line-height: 1.5;
+  margin: 0;
+  max-width: 960px;
+}
+
+.submit-intro__disclaimer {
+  border-top: 1px solid var(--theme-rule-subtle);
+  color: rgba(20, 20, 20, 0.68);
+  font-family: var(--theme-font-inter);
+  font-size: clamp(0.875rem, 1vw, 1rem);
+  font-weight: 400;
+  letter-spacing: var(--theme-tracking-body);
+  line-height: 1.55;
+  margin: 0 0 0 auto;
+  max-width: 700px;
+  padding-top: 1rem;
+  text-align: right;
+}
+
+/* ============================================================================
+ * Subpage 3: Interactive Upload Dropzone & Critique Form
+ * ========================================================================= */
+.submit-page {
+  background-color: transparent;
+  box-sizing: border-box;
+  color: #141414;
+  padding: clamp(3rem, 6svh, 5rem) clamp(1.5rem, 4.4vw, 4rem) clamp(4.5rem, 9svh, 7.5rem);
+  width: 100%;
+}
+
+.submit-page__inner {
+  margin-inline: auto;
+  max-width: 1080px;
+  width: 100%;
+}
+
+.submit-page__grid {
+  align-items: center;
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+}
+
+/* Visually hidden native file input */
+.submit-page__file-input {
+  border: 0;
+  clip: rect(0 0 0 0);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+/* Left Column: Interactive Artwork Dropzone */
+.submit-page__upload {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  position: relative;
+}
+
+.submit-dropzone {
+  background-color: #ffffff;
+  border: 1px solid #141414;
+  border-radius: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-height: clamp(280px, 36vw, 440px);
+  overflow: hidden;
+  position: relative;
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  width: 100%;
+}
+
+.submit-dropzone[data-state="empty"] {
+  aspect-ratio: 4 / 3;
+}
+
+.submit-dropzone.is-dragover {
+  background-color: #f7f5f1;
+  box-shadow: inset 0 0 0 1px #141414;
+}
+
+.submit-dropzone.is-invalid {
+  border-color: #8b1e1e;
+}
+
+.submit-dropzone__trigger {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  color: #141414;
+  cursor: pointer;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 0.65rem;
+  justify-content: center;
+  padding: clamp(2rem, 4vw, 3rem) 1.5rem;
+  text-align: center;
+  transition: background-color 0.2s ease;
+  width: 100%;
+}
+
+.submit-dropzone__trigger[hidden] {
+  display: none;
+}
+
+.submit-dropzone__trigger:focus-visible {
+  outline: 2px solid #141414;
+  outline-offset: -4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .submit-dropzone__trigger:hover {
+    background-color: #f7f5f1;
+  }
+}
+
+.submit-dropzone__heading {
+  color: #141414;
+  font-family: var(--theme-font-bodonimoda);
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  font-weight: 600;
+  letter-spacing: var(--theme-tracking);
+  line-height: 1.2;
+}
+
+.submit-dropzone__subtext {
+  color: rgba(20, 20, 20, 0.78);
+  font-family: var(--theme-font-inter);
+  font-size: clamp(0.9375rem, 1.05vw, 1.0625rem);
+  font-weight: 400;
+  letter-spacing: var(--theme-tracking-body);
+  line-height: 1.5;
+}
+
+.submit-dropzone__meta {
+  border-top: 1px solid rgba(20, 20, 20, 0.14);
+  color: rgba(20, 20, 20, 0.56);
+  font-family: var(--theme-font-inter);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1.45;
+  margin-top: 0.6rem;
+  padding-top: 0.85rem;
+}
+
+.submit-dropzone__preview {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  width: 100%;
+}
+
+.submit-dropzone__preview[hidden] {
+  display: none;
+}
+
+.submit-dropzone__mat {
+  align-items: center;
+  aspect-ratio: 4 / 3;
+  background-color: #f7f5f1;
+  display: flex;
+  justify-content: center;
+  max-height: 520px;
+  overflow: hidden;
+  padding: clamp(1rem, 2.2vw, 1.75rem);
+  width: 100%;
+}
+
+.submit-dropzone__image {
+  display: block;
+  height: auto;
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  width: auto;
+}
+
+.submit-dropzone__bar {
+  align-items: center;
+  background-color: #ffffff;
+  border-top: 1px solid rgba(20, 20, 20, 0.16);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  justify-content: space-between;
+  padding: 0.875rem 1.125rem;
+}
+
+.submit-dropzone__filename {
+  color: rgba(20, 20, 20, 0.78);
+  flex: 1 1 160px;
+  font-family: var(--theme-font-inter);
+  font-size: 0.875rem;
+  font-weight: 400;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.submit-dropzone__change {
+  background-color: #ffffff;
+  border: 1px solid #141414;
+  border-radius: 0;
+  color: #141414;
+  cursor: pointer;
+  flex: 0 0 auto;
+  font-family: var(--theme-font-inter);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  min-height: 44px;
+  padding: 0.5rem 1.125rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.submit-dropzone__change:focus-visible {
+  outline: 2px solid #141414;
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .submit-dropzone__change:hover {
+    background-color: #141414;
+    color: #ffffff;
+  }
+}
+
+/* Right Column: Critique Form */
+.submit-page__form-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.submit-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.submit-field__label {
+  color: #141414;
+  display: block;
+  font-family: var(--theme-font-inter);
+  font-size: clamp(0.9375rem, 1vw, 1rem);
+  font-weight: 500;
+  letter-spacing: var(--theme-tracking-body);
+  line-height: 1.4;
+  margin: 0;
+}
+
+.submit-field__input,
+.submit-field__textarea,
+.submit-field__select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: #ffffff;
+  border: 1px solid #141414;
+  border-radius: 0;
+  box-sizing: border-box;
+  color: #141414;
+  font-family: var(--theme-font-inter);
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: var(--theme-tracking-body);
+  line-height: 1.5;
+  transition: box-shadow 0.18s ease, border-color 0.18s ease;
+  width: 100%;
+}
+
+.submit-field__input,
+.submit-field__select {
+  height: 52px;
+  padding-inline: 16px;
+}
+
+.submit-field__textarea {
+  min-height: 124px;
+  padding: 13px 16px;
+  resize: vertical;
+}
+
+.submit-select-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.submit-field__select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9' fill='none'%3E%3Cpath d='M1 1.25L7 7.25L13 1.25' stroke='%23141414' stroke-width='1.5' stroke-linecap='square'/%3E%3C/svg%3E");
+  background-position: right 16px center;
+  background-repeat: no-repeat;
+  background-size: 14px 9px;
+  cursor: pointer;
+  padding-right: 44px;
+}
+
+.submit-field__select option {
+  font-family: var(--theme-font-inter);
+}
+
+.submit-field__input:focus,
+.submit-field__input:focus-visible,
+.submit-field__textarea:focus,
+.submit-field__textarea:focus-visible,
+.submit-field__select:focus,
+.submit-field__select:focus-visible {
+  box-shadow: inset 0 0 0 1px #141414;
+  outline: 2px solid #141414;
+  outline-offset: 2px;
+}
+
+.submit-field__input[aria-invalid="true"],
+.submit-field__textarea[aria-invalid="true"],
+.submit-field__select[aria-invalid="true"] {
+  border-color: #8b1e1e;
+}
+
+.submit-field__error {
+  color: #8b1e1e;
+  font-family: var(--theme-font-inter);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: var(--theme-tracking-body);
+  line-height: 1.45;
+  margin: 0;
+}
+
+.submit-field__error[hidden] {
+  display: none;
+}
+
+.submit-form__subhead {
+  border-top: 1px solid rgba(20, 20, 20, 0.14);
+  color: #141414;
+  font-family: var(--theme-font-bodonimoda);
+  font-size: clamp(1.375rem, 1.8vw, 1.625rem);
+  font-weight: 600;
+  letter-spacing: var(--theme-tracking);
+  line-height: 1.25;
+  margin: 0.5rem 0 0;
+  padding-top: 1.5rem;
+}
+
+.submit-form__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-top: 0.5rem;
+}
+
+.submit-form__cta {
+  align-self: flex-start;
+  background-color: #141414;
+  border: 1px solid #141414;
+  border-radius: 0;
+  box-sizing: border-box;
+  color: #ffffff;
+  cursor: pointer;
+  font-family: var(--theme-font-inter);
+  font-size: clamp(0.9375rem, 1vw, 1rem);
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  line-height: 1.3;
+  min-height: 50px;
+  min-width: 200px;
+  padding: 0.9rem 2rem;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.submit-form__cta:focus-visible {
+  outline: 2px solid #141414;
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .submit-form__cta:hover {
+    background-color: #ffffff;
+    border-color: #141414;
+    color: #141414;
+  }
+}
+
+.submit-form__cta:active {
+  background-color: #2c2a27;
+  border-color: #2c2a27;
+  color: #ffffff;
+}
+
+.submit-form__demo-note {
+  color: rgba(20, 20, 20, 0.62);
+  font-family: var(--theme-font-inter);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  letter-spacing: var(--theme-tracking-body);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Art-Book Collection Confirmation Spread (matches empty 2-column submission layout) */
+.submit-confirmation {
+  outline: 0;
+  scroll-margin-top: calc(var(--site-header-height-desktop) + var(--wp-admin-bar-height) + 2rem);
+  width: 100%;
+}
+
+.submit-confirmation[hidden] {
+  display: none;
+}
+
+.submit-confirmation__spread {
+  align-items: center;
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  width: 100%;
+}
+
+.submit-confirmation:not([hidden]) .submit-confirmation__plate {
+  animation: ratelierCoverFadeIn 0.9s ease 0.04s both;
+}
+
+.submit-confirmation:not([hidden]) .submit-confirmation__details {
+  animation: ratelierCoverFadeIn 0.9s ease 0.16s both;
+}
+
+.submit-confirmation__plate {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  width: 100%;
+}
+
+.submit-confirmation__mat {
+  align-items: flex-start;
+  background-color: transparent;
+  border: 0;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: flex-start;
+  overflow: hidden;
+  padding: 0;
+  width: 100%;
+}
+
+.submit-confirmation__image {
+  display: block;
+  height: auto;
+  max-height: 580px;
+  max-width: 100%;
+  object-fit: contain;
+  width: auto;
+}
+
+.submit-confirmation__caption {
+  align-items: flex-start;
+  background-color: transparent;
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin-top: 0.9rem;
+  padding: 0;
+}
+
+.submit-confirmation__caption-label {
+  color: #141414;
+  font-family: var(--theme-font-inter);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: var(--theme-tracking-body);
+  line-height: 1.45;
+}
+
+.submit-confirmation__caption-date {
+  color: rgba(20, 20, 20, 0.62);
+  font-family: var(--theme-font-inter);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1.45;
+}
+
+.submit-confirmation__details {
+  align-items: flex-start;
+  background-color: transparent;
+  border: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  padding: 0 0 2.5rem;
+  text-align: left;
+  width: 100%;
+}
+
+.submit-confirmation__title {
+  color: #141414;
+  font-family: var(--theme-font-bodonimoda);
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  font-style: italic;
+  font-weight: 700;
+  letter-spacing: var(--theme-tracking);
+  line-height: 1.15;
+  margin: 0;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+.submit-confirmation__ledger {
+  border-top: 1px solid rgba(20, 20, 20, 0.16);
+  display: flex;
+  flex-direction: column;
+  margin: 1.75rem 0 0;
+  width: 100%;
+}
+
+.submit-confirmation__row {
+  align-items: baseline;
+  border-bottom: 1px solid rgba(20, 20, 20, 0.12);
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: minmax(84px, 0.34fr) minmax(0, 1fr);
+  padding: 0.75rem 0;
+}
+
+.submit-confirmation__row[hidden] {
+  display: none;
+}
+
+.submit-confirmation__row dt {
+  color: rgba(20, 20, 20, 0.58);
+  font-family: var(--theme-font-inter);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.45;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.submit-confirmation__row dd {
+  color: #141414;
+  font-family: var(--theme-font-inter);
+  font-size: 0.96875rem;
+  font-weight: 400;
+  letter-spacing: var(--theme-tracking-body);
+  line-height: 1.5;
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+.submit-confirmation__description {
+  color: rgba(20, 20, 20, 0.82);
+  font-family: var(--theme-font-inter);
+  font-size: 0.96875rem;
+  font-weight: 400;
+  letter-spacing: var(--theme-tracking-body);
+  line-height: 1.7;
+  margin: 1.5rem 0 0;
+  max-width: 44ch;
+  width: 100%;
+}
+
+.submit-confirmation__description[hidden] {
+  display: none;
+}
+
+.submit-confirmation__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  margin-top: 2rem;
+  width: 100%;
+}
+
+.submit-confirmation__reset {
+  align-self: flex-start;
+  background-color: #141414;
+  border: 1px solid #141414;
+  border-radius: 0;
+  color: #ffffff;
+  cursor: pointer;
+  font-family: var(--theme-font-inter);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  min-height: 48px;
+  padding: 0.8rem 1.75rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.submit-confirmation__reset:focus-visible {
+  outline: 2px solid #141414;
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .submit-confirmation__reset:hover {
+    background-color: #ffffff;
+    color: #141414;
+  }
+}
+
+.submit-confirmation__notice {
+  color: rgba(20, 20, 20, 0.6);
+  font-family: var(--theme-font-inter);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.55;
+  margin: 0;
+  max-width: 44ch;
+}
+
+/* Tablet / Single-Column Breakpoint (<= 899px) */
+@media (max-width: 899px) {
+  .submit-page__grid,
+  .submit-confirmation__spread {
+    align-items: start;
+    gap: 2.5rem;
+    grid-template-columns: minmax(0, 1fr);
+    margin-inline: auto;
+    max-width: 600px;
+  }
+
+  .submit-confirmation__details {
+    padding: 0;
+  }
+}
+
+/* Mobile (<= 767px) */
+@media (max-width: 767px) {
+  .submit-cover {
+    height: calc(100vh - var(--wp-admin-bar-height));
+    height: calc(100svh - var(--wp-admin-bar-height));
+    max-height: none;
+    min-height: max(520px, calc(100svh - var(--wp-admin-bar-height)));
+  }
+
+  .submit-cover__content {
+    padding: calc(var(--site-header-height-mobile) + 2.5rem) var(--mobile-gutter, clamp(24px, 7.5vw, 32px)) 4.75rem;
+    text-align: left;
+  }
+
+  .submit-cover__title {
+    font-size: clamp(2rem, 9.5vw, 3.25rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin: 0 0 1.25rem;
+    max-width: 100%;
+    text-align: left;
+  }
+
+  .submit-intro {
+    padding: calc(var(--site-header-height-mobile) + 2rem) var(--mobile-gutter, clamp(24px, 7.5vw, 32px)) 3rem;
+  }
+
+  .submit-intro__inner {
+    gap: 2rem;
+  }
+
+  .submit-intro__statement {
+    font-size: clamp(1.25rem, 6vw, 1.75rem);
+    line-height: 1.5;
+  }
+
+  .submit-intro__disclaimer {
+    max-width: none;
+  }
+
+  .submit-page {
+    padding: 2.5rem var(--mobile-gutter, clamp(24px, 7.5vw, 32px)) 4rem;
+  }
+
+  .submit-dropzone {
+    min-height: 250px;
+  }
+
+  .submit-form__cta {
+    width: auto;
+  }
+
+  .submit-form__demo-note {
+    text-align: left;
+  }
+
+  .submit-confirmation {
+    scroll-margin-top: calc(var(--site-header-height-mobile) + var(--wp-admin-bar-height) + 1.5rem);
+  }
+
+  .submit-confirmation__spread {
+    gap: 2rem;
+  }
+
+  .submit-confirmation__mat {
+    padding: 0;
+  }
+
+  .submit-confirmation__details {
+    padding: 0;
+  }
+
+  .submit-confirmation__reset {
+    width: auto;
+  }
+
+  .submit-confirmation__notice {
+    text-align: left;
+  }
+}
+
+/* Short Landscape (e.g. 667x375) — 1:1 parity with Home/Workshops/Open Atelier covers */
+@media (max-height: 500px) {
+  .submit-cover {
+    min-height: max(340px, calc(100svh - var(--wp-admin-bar-height)));
+  }
+
+  .submit-cover__content {
+    padding: 84px 24px 24px;
+  }
+
+  .submit-cover__title {
+    font-size: clamp(1.5rem, 4.5vw, 2.25rem);
+    line-height: 1.08;
+    margin-bottom: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .submit-confirmation:not([hidden]) .submit-confirmation__plate,
+  .submit-confirmation:not([hidden]) .submit-confirmation__details {
+    animation: none;
+    opacity: 1;
+  }
+
+  .submit-dropzone,
+  .submit-dropzone__trigger,
+  .submit-dropzone__change,
+  .submit-field__input,
+  .submit-field__textarea,
+  .submit-field__select,
+  .submit-form__cta,
+  .submit-confirmation__reset {
+    transition: none;
+  }
+}

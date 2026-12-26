@@ -13,7 +13,8 @@ $image_id = get_sub_field('background_image');
         'class' => 'home-desktop__image',
         'alt' => '',
         'loading' => 'eager',
-        'decoding' => 'async',
+        'decoding' => 'sync',
+        'fetchpriority' => 'high',
       ]);
       ?>
     </div>
@@ -24,7 +25,7 @@ $image_id = get_sub_field('background_image');
       <h1 class="home-desktop__title"><?php echo nl2br(esc_html($title)); ?></h1>
       <div class="cover-hero__meta">
         <p class="cover-hero__subtitle">RATELIER. TRADITIONAL PAINTING ATELIER</p>
-        <p class="cover-hero__summary">A shared physical sanctuary in Graz dedicated to classical oil painting, watercolor, and life drawing—preserving tactile craft and human brushwork away from the screen.</p>
+        <p class="cover-hero__summary">A shared painting studio in Graz for classical oil painting, watercolor, and life drawing. Real brushes, real pigment, and time away from screens.</p>
       </div>
     </div>
   <?php endif; ?>

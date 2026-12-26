@@ -15,41 +15,40 @@ $theme_uri  = get_template_directory_uri();
 $theme_path = get_template_directory();
 $logo_url   = $theme_uri . '/assets/images/logo.svg';
 
-$get_cover_url = static function (int $page_id, string $layout_name, string $fallback_file): string {
-  if ($page_id > 0 && function_exists('get_field')) {
-    $modules = get_field('page_modules', $page_id);
-    if (is_array($modules)) {
-      foreach ($modules as $mod) {
-        if (($mod['acf_fc_layout'] ?? '') === $layout_name && !empty($mod['background_image'])) {
-          $img    = $mod['background_image'];
-          $img_id = is_array($img) ? (int) ($img['ID'] ?? 0) : (int) $img;
-          if ($img_id > 0) {
-            $url = wp_get_attachment_image_url($img_id, 'full');
-            if ($url) {
-              return $url;
-            }
-          }
-        }
-      }
-    }
+$hover_base_uri  = $theme_uri . '/assets/images/landing-hover/';
+$hover_base_path = $theme_path . '/assets/images/landing-hover/';
+
+$get_hover_asset = static function (string $filename, string $fallback_url, int $default_w = 1600, int $default_h = 360) use ($hover_base_uri, $hover_base_path): array {
+  $path = $hover_base_path . $filename;
+  if (file_exists($path)) {
+    $dims = @getimagesize($path);
+    $w = is_array($dims) && !empty($dims[0]) ? (int) $dims[0] : $default_w;
+    $h = is_array($dims) && !empty($dims[1]) ? (int) $dims[1] : $default_h;
+    return [
+      'src' => $hover_base_uri . $filename . '?v=' . filemtime($path),
+      'w'   => $w,
+      'h'   => $h,
+    ];
   }
 
-  $upload = wp_upload_dir();
-  return trailingslashit($upload['baseurl']) . '2026/11/' . $fallback_file;
+  return [
+    'src' => $fallback_url,
+    'w'   => $default_w,
+    'h'   => $default_h,
+  ];
 };
 
-$home_id         = (int) get_option('page_on_front') ?: 123;
-$workshops_page  = get_page_by_path('workshops');
-$workshops_id    = $workshops_page ? (int) $workshops_page->ID : 208;
-$open_page       = get_page_by_path('open-atelier');
-$open_id         = $open_page ? (int) $open_page->ID : 213;
+$upload = wp_upload_dir();
+$upload_base = trailingslashit($upload['baseurl']) . '2026/11/';
 
-$brush_base_uri  = $theme_uri . '/assets/images/brushstrokes/';
-$brush_base_path = $theme_path . '/assets/images/brushstrokes/';
-$about_maxina_p  = $brush_base_path . 'r6-about-maxina.png';
-$about_max_p     = $brush_base_path . 'r6-about-max.png';
-$about_maxina    = $brush_base_uri . 'r6-about-maxina.png' . (file_exists($about_maxina_p) ? '?v=' . filemtime($about_maxina_p) : '');
-$about_max       = $brush_base_uri . 'r6-about-max.png' . (file_exists($about_max_p) ? '?v=' . filemtime($about_max_p) : '');
+$hover_ratelier     = $get_hover_asset('hover-ratelier.webp', $upload_base . 'birmingham-museums-trust-HEEvYhNzpEo-unsplash-scaled.jpg', 1600, 360);
+$hover_workshops    = $get_hover_asset('hover-workshops.webp', $upload_base . 'birmingham-museums-trust-RRn7VvZCbas-unsplash-scaled.jpg', 1600, 360);
+$hover_open_atelier = $get_hover_asset('hover-open-atelier.webp', $upload_base . 'vitaly-gariev-u1468c4O6C0-unsplash-scaled.jpg', 1600, 360);
+$hover_submit       = $get_hover_asset('hover-submit.jpg', $theme_uri . '/assets/images/submit-cover.jpg', 1600, 360);
+
+$brush_base_uri     = $theme_uri . '/assets/images/brushstrokes/';
+$hover_about_maxina = $get_hover_asset('hover-about-maxina.webp', $brush_base_uri . 'r6-about-maxina.png', 1000, 2712);
+$hover_about_max    = $get_hover_asset('hover-about-max.webp', $brush_base_uri . 'r6-about-max.png', 1000, 1951);
 
 $rows = [
   [
@@ -58,9 +57,9 @@ $rows = [
     'url'       => home_url('/ratelier/'),
     'direction' => -1,
     'speed'     => 44,
-    'offset'    => 0.06,
+    'init_px'   => 90,
     'bg_type'   => 'photo',
-    'bg_src'    => $get_cover_url($home_id, 'home_desktop', 'birmingham-museums-trust-HEEvYhNzpEo-unsplash-scaled.jpg'),
+    'bg_asset'  => $hover_ratelier,
     'items'     => [
       ['text' => 'Ratelier',          'is_page' => true],
       ['text' => 'The Masterclass',   'is_page' => false],
@@ -80,9 +79,9 @@ $rows = [
     'url'       => home_url('/workshops/'),
     'direction' => 1,
     'speed'     => 38,
-    'offset'    => 0.34,
+    'init_px'   => 420,
     'bg_type'   => 'photo',
-    'bg_src'    => $get_cover_url($workshops_id, 'workshops', 'birmingham-museums-trust-RRn7VvZCbas-unsplash-scaled.jpg'),
+    'bg_asset'  => $hover_workshops,
     'items'     => [
       ['text' => 'Workshops',                        'is_page' => true],
       ['text' => 'Foundations in Oil',               'is_page' => false],
@@ -100,9 +99,9 @@ $rows = [
     'url'       => home_url('/open-atelier/'),
     'direction' => -1,
     'speed'     => 48,
-    'offset'    => 0.58,
+    'init_px'   => 260,
     'bg_type'   => 'photo',
-    'bg_src'    => $get_cover_url($open_id, 'open_atelier', 'vitaly-gariev-u1468c4O6C0-unsplash-scaled.jpg'),
+    'bg_asset'  => $hover_open_atelier,
     'items'     => [
       ['text' => 'Open Atelier',      'is_page' => true],
       ['text' => 'The Process',       'is_page' => false],
@@ -115,16 +114,36 @@ $rows = [
     ],
   ],
   [
+    'slug'      => 'submit',
+    'label'     => 'Submit',
+    'url'       => home_url('/submit/'),
+    'direction' => 1,
+    'speed'     => 40,
+    'init_px'   => 510,
+    'bg_type'   => 'photo',
+    'bg_asset'  => $hover_submit,
+    'items'     => [
+      ['text' => 'Submit',          'is_page' => true],
+      ['text' => 'Ready to Share',  'is_page' => false],
+      ['text' => 'Submit',          'is_page' => true],
+      ['text' => 'Studio Critique', 'is_page' => false],
+      ['text' => 'Submit',          'is_page' => true],
+      ['text' => 'Upload Artwork',  'is_page' => false],
+      ['text' => 'Submit',          'is_page' => true],
+      ['text' => 'Art Details',     'is_page' => false],
+    ],
+  ],
+  [
     'slug'      => 'about',
     'label'     => 'About',
     'url'       => home_url('/about/'),
-    'direction' => 1,
-    'speed'     => 40,
-    'offset'    => 0.21,
+    'direction' => -1,
+    'speed'     => 36,
+    'init_px'   => 180,
     'bg_type'   => 'brushes',
     'brushes'   => [
-      ['src' => $about_maxina, 'cls' => 'landing__row-brush--maxina', 'w' => 2400, 'h' => 6508],
-      ['src' => $about_max,    'cls' => 'landing__row-brush--max',    'w' => 2400, 'h' => 4682],
+      ['asset' => $hover_about_maxina, 'cls' => 'landing__row-brush--maxina'],
+      ['asset' => $hover_about_max,    'cls' => 'landing__row-brush--max'],
     ],
     'items'     => [
       ['text' => 'About',             'is_page' => true],
@@ -175,6 +194,7 @@ $render_group = static function (array $items, bool $is_clone): void {
       <h1 class="landing__wordmark">RATELIER</h1>
     </a>
     <p class="landing__tagline">We don’t generate art. We create it.</p>
+    <p class="landing__touch-hint">Tap a row to explore</p>
   </header>
 
   <main id="main" class="landing__main">
@@ -186,15 +206,16 @@ $render_group = static function (array $items, bool $is_clone): void {
           aria-label="<?php echo esc_attr($row['label']); ?>"
           data-direction="<?php echo esc_attr((string) $row['direction']); ?>"
           data-speed="<?php echo esc_attr((string) $row['speed']); ?>"
-          data-offset="<?php echo esc_attr((string) $row['offset']); ?>"
+          data-init-px="<?php echo esc_attr((string) $row['init_px']); ?>"
         >
           <span class="landing__row-bg landing__row-bg--<?php echo esc_attr($row['slug']); ?>" aria-hidden="true">
             <?php if ($row['bg_type'] === 'photo') : ?>
               <img
                 class="landing__row-bg-image"
-                src="<?php echo esc_url($row['bg_src']); ?>"
+                data-hover-src="<?php echo esc_url($row['bg_asset']['src']); ?>"
+                width="<?php echo (int) $row['bg_asset']['w']; ?>"
+                height="<?php echo (int) $row['bg_asset']['h']; ?>"
                 alt=""
-                loading="eager"
                 decoding="async"
                 draggable="false"
               >
@@ -202,18 +223,17 @@ $render_group = static function (array $items, bool $is_clone): void {
               <?php foreach ($row['brushes'] as $brush) : ?>
                 <img
                   class="landing__row-brush <?php echo esc_attr($brush['cls']); ?>"
-                  src="<?php echo esc_url($brush['src']); ?>"
-                  width="<?php echo (int) $brush['w']; ?>"
-                  height="<?php echo (int) $brush['h']; ?>"
+                  data-hover-src="<?php echo esc_url($brush['asset']['src']); ?>"
+                  width="<?php echo (int) $brush['asset']['w']; ?>"
+                  height="<?php echo (int) $brush['asset']['h']; ?>"
                   alt=""
-                  loading="eager"
                   decoding="async"
                   draggable="false"
                 >
               <?php endforeach; ?>
             <?php endif; ?>
           </span>
-          <span class="landing__track">
+          <span class="landing__track" style="transform: translate3d(-<?php echo (int) $row['init_px']; ?>px, 0, 0);">
             <?php
             $render_group($row['items'], false);
             $render_group($row['items'], true);

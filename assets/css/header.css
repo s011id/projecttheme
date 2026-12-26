@@ -58,6 +58,7 @@ header.site-header .site-branding a {
 /* Active Home logo underline matching Figma 176:808 / 176:1084 */
 body.home header.site-header .site-branding a::after,
 body.front-page header.site-header .site-branding a::after,
+body.has-home-hero header.site-header .site-branding a::after,
 body:has(#main > .home_desktop) header.site-header .site-branding a::after {
   content: "";
   position: absolute;
@@ -70,11 +71,13 @@ body:has(#main > .home_desktop) header.site-header .site-branding a::after {
   transition: background-color 0.24s ease;
 }
 
-/* Dark photo hero overlay state (before scroll & menu closed) */
+/* Dark photo hero overlay state (before scroll & menu closed — server-side body.has-dark-hero prevents Frame 0 white-bar flash) */
+body.has-dark-hero header.site-header:not(.is-scrolled):not(.is-menu-open),
 body:has(#main > .main_pages_desktop) header.site-header:not(.is-scrolled):not(.is-menu-open),
 body:has(#main > .home_desktop) header.site-header:not(.is-scrolled):not(.is-menu-open),
 body:has(#main > .workshops) header.site-header:not(.is-scrolled):not(.is-menu-open),
-body:has(#main > .open_atelier) header.site-header:not(.is-scrolled):not(.is-menu-open) {
+body:has(#main > .open_atelier) header.site-header:not(.is-scrolled):not(.is-menu-open),
+body:has(#main > .submit-cover) header.site-header:not(.is-scrolled):not(.is-menu-open) {
   background-color: transparent;
   background-image: linear-gradient(to bottom, rgba(15, 17, 13, 0.42) 0%, rgba(15, 17, 13, 0) 100%);
   border: 0;
@@ -84,10 +87,12 @@ body:has(#main > .open_atelier) header.site-header:not(.is-scrolled):not(.is-men
   outline: 0;
 }
 
+body.has-dark-hero header.site-header:not(.is-scrolled):not(.is-menu-open) .site-logo,
 body:has(#main > .main_pages_desktop) header.site-header:not(.is-scrolled):not(.is-menu-open) .site-logo,
 body:has(#main > .home_desktop) header.site-header:not(.is-scrolled):not(.is-menu-open) .site-logo,
 body:has(#main > .workshops) header.site-header:not(.is-scrolled):not(.is-menu-open) .site-logo,
-body:has(#main > .open_atelier) header.site-header:not(.is-scrolled):not(.is-menu-open) .site-logo {
+body:has(#main > .open_atelier) header.site-header:not(.is-scrolled):not(.is-menu-open) .site-logo,
+body:has(#main > .submit-cover) header.site-header:not(.is-scrolled):not(.is-menu-open) .site-logo {
   filter: brightness(0) invert(1);
 }
 
@@ -119,7 +124,7 @@ header.site-header.is-menu-open .site-logo {
   }
 
   /* Default non-ACF / fallback pages clear the fixed desktop header */
-  body:not(:has(#main > .main_pages_desktop)):not(:has(#main > .home_desktop)):not(:has(#main > .workshops)):not(:has(#main > .open_atelier)):not(:has(#main > .about)):not(:has(#main > .sign_in)) #main {
+  body:not(:has(#main > .main_pages_desktop)):not(:has(#main > .home_desktop)):not(:has(#main > .workshops)):not(:has(#main > .open_atelier)):not(:has(#main > .about)):not(:has(#main > .sign_in)):not(:has(#main > .submit-cover)) #main {
     padding-top: var(--site-header-height-desktop);
   }
 }
@@ -144,13 +149,14 @@ header.site-header.is-menu-open .site-logo {
 
   body.home header.site-header .site-branding a::after,
   body.front-page header.site-header .site-branding a::after,
+  body.has-home-hero header.site-header .site-branding a::after,
   body:has(#main > .home_desktop) header.site-header .site-branding a::after {
     width: 47px;
     bottom: -10px;
   }
 
   /* Default non-ACF / fallback pages clear the fixed mobile header */
-  body:not(:has(#main > .main_pages_desktop)):not(:has(#main > .home_desktop)):not(:has(#main > .workshops)):not(:has(#main > .open_atelier)):not(:has(#main > .about)):not(:has(#main > .sign_in)) #main {
+  body:not(:has(#main > .main_pages_desktop)):not(:has(#main > .home_desktop)):not(:has(#main > .workshops)):not(:has(#main > .open_atelier)):not(:has(#main > .about)):not(:has(#main > .sign_in)):not(:has(#main > .submit-cover)) #main {
     padding-top: var(--site-header-height-mobile);
   }
 }

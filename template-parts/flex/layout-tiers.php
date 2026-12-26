@@ -118,9 +118,13 @@ $sign_in_url = $sign_in_page ? get_permalink($sign_in_page) : home_url('/sign-in
           <?php endif; ?>
 
           <?php if ($link_title) : ?>
+            <?php
+            $tier_slug = $tier_index === 0 ? 'day-pass' : 'monthly-residency';
+            $tier_href = add_query_arg('tier', $tier_slug, $sign_in_url);
+            ?>
             <a
               class="tiers__item-link"
-              href="<?php echo esc_url($sign_in_url); ?>"
+              href="<?php echo esc_url($tier_href); ?>"
               target="_self"
             >
               <?php echo esc_html($link_title ?: __('Get Access', 'projecttheme')); ?>

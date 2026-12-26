@@ -46,14 +46,15 @@
   .workshops,
   .open_atelier,
   .about,
-  .sign_in
+  .sign_in,
+  .submit-cover
 ) {
   position: relative;
   z-index: 2;
 }
 
 /* 2nd+ subpages & thin 1.5px separators transparent above the continuous canvas */
-#main:has(> .ratelier-page-brush-canvas) > section:not(.main_pages_desktop):not(.home_desktop):not(.workshops):not(.open_atelier):not(.about):not(.sign_in) {
+#main:has(> .ratelier-page-brush-canvas) > section:not(.main_pages_desktop):not(.home_desktop):not(.workshops):not(.open_atelier):not(.about):not(.sign_in):not(.submit-cover) {
   background: transparent;
   position: relative;
   z-index: 1;
@@ -201,6 +202,21 @@ section.has-brush-layer > :not(.ratelier-brush-layer) {
   opacity: 0.48;
 }
 
+/* SUBMIT (1st subpage .submit-cover shielded opaque; strokes span Subpages 2 & 3) */
+.ratelier-page-brush-canvas--submit .ratelier-monumental--maxina {
+  top: 33%;
+  right: -5%;
+  width: clamp(560px, 46vw, 740px);
+  opacity: 0.42;
+}
+
+.ratelier-page-brush-canvas--submit .ratelier-monumental--max {
+  top: 52%;
+  left: -6%;
+  width: clamp(580px, 48vw, 780px);
+  opacity: 0.46;
+}
+
 /* ============================================================================
  * B. TABLET (768px - 991px)
  * Pulled slightly outward so stacked tablet typography stays crystal-clear
@@ -274,6 +290,20 @@ section.has-brush-layer > :not(.ratelier-brush-layer) {
     right: -8%;
     width: clamp(480px, 64vw, 640px);
     opacity: 0.42;
+  }
+
+  .ratelier-page-brush-canvas--submit .ratelier-monumental--maxina {
+    top: 34%;
+    right: -10%;
+    width: clamp(420px, 56vw, 560px);
+    opacity: 0.34;
+  }
+
+  .ratelier-page-brush-canvas--submit .ratelier-monumental--max {
+    top: 54%;
+    left: -10%;
+    width: clamp(440px, 58vw, 580px);
+    opacity: 0.36;
   }
 
   .ratelier-brush-layer--paintings_collection .ratelier-brush--1 {
@@ -371,6 +401,20 @@ section.has-brush-layer > :not(.ratelier-brush-layer) {
     width: clamp(320px, 88vw, 430px);
     opacity: 0.32;
   }
+
+  .ratelier-page-brush-canvas--submit .ratelier-monumental--maxina {
+    top: 31%;
+    right: -14%;
+    width: clamp(290px, 80vw, 400px);
+    opacity: 0.30;
+  }
+
+  .ratelier-page-brush-canvas--submit .ratelier-monumental--max {
+    top: 56%;
+    left: -15%;
+    width: clamp(300px, 82vw, 410px);
+    opacity: 0.30;
+  }
 }
 
 /* ============================================================================
@@ -409,6 +453,14 @@ section.has-brush-layer > :not(.ratelier-brush-layer) {
   .ratelier-page-brush-canvas--open-atelier .ratelier-monumental--maxina,
   .ratelier-page-brush-canvas--about .ratelier-monumental--max {
     right: -16%;
+  }
+
+  .ratelier-page-brush-canvas--submit .ratelier-monumental--maxina {
+    right: -16%;
+  }
+
+  .ratelier-page-brush-canvas--submit .ratelier-monumental--max {
+    left: -17%;
   }
 
   .ratelier-brush-layer--ratelier_information .ratelier-brush--1 {

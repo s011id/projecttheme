@@ -13,7 +13,8 @@ $image_id = get_sub_field('background_image');
         'class' => 'open-atelier__image',
         'alt' => '',
         'loading' => 'eager',
-        'decoding' => 'async',
+        'decoding' => 'sync',
+        'fetchpriority' => 'high',
       ]);
       ?>
     </div>
@@ -24,7 +25,7 @@ $image_id = get_sub_field('background_image');
       <h1 class="open-atelier__title"><?php echo nl2br(esc_html($title)); ?></h1>
       <div class="cover-hero__meta">
         <p class="cover-hero__subtitle">RATELIER. OPEN STUDIO ACCESS</p>
-        <p class="cover-hero__summary">Reserve a dedicated easel for quiet, focused independent practice with professional studio setups, odorless solvents, and flexible day or monthly residencies.</p>
+        <p class="cover-hero__summary">Book an easel for quiet independent painting. We provide studio easels, washing stations, and odorless solvents on a day pass or monthly basis.</p>
       </div>
     </div>
   <?php endif; ?>

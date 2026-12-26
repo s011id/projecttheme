@@ -13,7 +13,8 @@ $image_id = get_sub_field('background_image');
         'class' => 'workshops__image',
         'alt' => '',
         'loading' => 'eager',
-        'decoding' => 'async',
+        'decoding' => 'sync',
+        'fetchpriority' => 'high',
       ]);
       ?>
     </div>
@@ -24,7 +25,7 @@ $image_id = get_sub_field('background_image');
       <h1 class="workshops__title"><?php echo nl2br(esc_html($title)); ?></h1>
       <div class="cover-hero__meta">
         <p class="cover-hero__subtitle">RATELIER. CLASSICAL WORKSHOPS</p>
-        <p class="cover-hero__summary">Structured multi-week courses and weekend intensives rooted in pigment mixing, chiaroscuro value control, luminous watercolor glazes, and living anatomy.</p>
+        <p class="cover-hero__summary">Multi-week courses and weekend workshops covering oil paint mixing, light and shadow, watercolor layering, and life drawing.</p>
       </div>
     </div>
   <?php endif; ?>

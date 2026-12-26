@@ -1,7 +1,7 @@
 <footer class="site-footer">
   <div class="footer-inner">
     <div class="footer-brand">
-      <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="footer-logo">
+      <a href="<?php echo esc_url( home_url( '/ratelier/' ) ); ?>" class="footer-logo">
        <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/logo.svg' ); ?>" alt="">
         <span class="footer-wordmark">RATELIER</span>
       </a>
@@ -25,7 +25,7 @@
     <div class="footer-contact">
       <p><a href="mailto:max@mustermann.at">max@mustermann.at</a><br>
       <a href="mailto:maxina@musterfrau.at">maxina@musterfrau.at</a></p>
-      <p><a href="tel:0123456789">0123456789</a></p>
+      <p><a href="tel:+43316123456">+43 316 123 456</a></p>
     </div>
   </div>
 

@@ -81,3 +81,9 @@ $workshops_url = $workshops_page ? get_permalink($workshops_page) : home_url('/w
     </article>
   <?php endforeach; ?>
 </div>
+
+<div class="short-workshops__footer-cta">
+  <a class="editorial-bridge-link" href="<?php echo esc_url($workshops_url); ?>">
+    <?php esc_html_e('Explore All Workshops', 'projecttheme'); ?>
+  </a>
+</div>

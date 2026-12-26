@@ -15,22 +15,28 @@ if (!$attribution) {
 
 $upload = wp_upload_dir();
 $image_url = trailingslashit($upload['baseurl']) . '2026/11/gabriella-clare-marino-UFGqtAkaYmo-unsplash-1920x1280.jpg';
+$studio_alt_fallback = 'A cluttered art studio filled with easels, canvases, furniture, and painting supplies';
 ?>
 <div class="funny-image__layout">
   <figure class="funny-image__figure">
     <?php if ($image_id) : ?>
       <?php
-      echo wp_get_attachment_image($image_id, 'full', false, [
+      $img_attrs = [
         'class' => 'funny-image__photo',
         'loading' => 'lazy',
         'decoding' => 'async',
-      ]);
+      ];
+      $existing_alt = trim((string) get_post_meta((int) $image_id, '_wp_attachment_image_alt', true));
+      if ($existing_alt === '') {
+        $img_attrs['alt'] = $studio_alt_fallback;
+      }
+      echo wp_get_attachment_image($image_id, 'full', false, $img_attrs);
       ?>
     <?php else : ?>
       <img
         class="funny-image__photo"
         src="<?php echo esc_url($image_url); ?>"
-        alt="A cluttered art studio filled with easels, furniture, and supplies"
+        alt="<?php echo esc_attr($studio_alt_fallback); ?>"
         loading="lazy"
         decoding="async"
       >
