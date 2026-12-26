@@ -7,8 +7,125 @@
 const MAX_FILE_BYTES = 15 * 1024 * 1024;
 const ALLOWED_EXT_RE = /\.(jpe?g|png|webp|gif|avif)$/i;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const STORAGE_KEY = 'ratelier_last_submission_v1';
+
+function buildCompressedDataUrl(file, fallbackImg) {
+  return new Promise((resolve) => {
+    const drawImageToDataUrl = (img) => {
+      try {
+        const maxEdge = 1600;
+        const w = img.naturalWidth || img.width || 0;
+        const h = img.naturalHeight || img.height || 0;
+        if (!w || !h) {
+          resolve('');
+          return;
+        }
+        const scale = Math.min(1, maxEdge / Math.max(w, h));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(w * scale));
+        canvas.height = Math.max(1, Math.round(h * scale));
+        const ctx = canvas.getContext('2d');
+        if (!ctx) {
+          resolve('');
+          return;
+        }
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL('image/jpeg', 0.88));
+      } catch (err) {
+        resolve('');
+      }
+    };
+
+    if (fallbackImg && fallbackImg.complete && fallbackImg.naturalWidth > 0) {
+      drawImageToDataUrl(fallbackImg);
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      const tmp = new Image();
+      tmp.onload = () => drawImageToDataUrl(tmp);
+      tmp.onerror = () => resolve(typeof reader.result === 'string' ? reader.result : '');
+      tmp.src = typeof reader.result === 'string' ? reader.result : '';
+    };
+    reader.onerror = () => resolve('');
+    reader.readAsDataURL(file);
+  });
+}
+
+function initSubmittedPage() {
+  const view = document.getElementById('ratelier-submitted-view');
+  if (!view) {
+    return;
+  }
+
+  const imgEl = document.getElementById('submitted-preview-image');
+  const dateEl = document.getElementById('submitted-date');
+  const titleEl = document.getElementById('submitted-artwork-title');
+  const artistEl = document.getElementById('submitted-artist-name');
+  const tagRowEl = document.getElementById('submitted-tag-row');
+  const tagEl = document.getElementById('submitted-artwork-tag');
+  const descEl = document.getElementById('submitted-artwork-description');
+  const resetLink = document.getElementById('submitted-reset-link');
+
+  try {
+    const raw = window.sessionStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const data = JSON.parse(raw);
+      if (data && typeof data === 'object') {
+        if (imgEl && data.imageDataUrl) {
+          imgEl.src = data.imageDataUrl;
+          imgEl.alt = data.artworkTitle || 'Submitted artwork';
+        }
+        if (dateEl && data.submittedDate) {
+          dateEl.textContent = data.submittedDate;
+        }
+        if (titleEl && data.artworkTitle) {
+          titleEl.textContent = data.artworkTitle;
+        }
+        if (artistEl && data.artistName) {
+          artistEl.textContent = data.artistName;
+        }
+        if (tagRowEl && tagEl) {
+          if (data.artworkTag) {
+            tagEl.textContent = data.artworkTag;
+            tagRowEl.hidden = false;
+          } else {
+            tagEl.textContent = '';
+            tagRowEl.hidden = true;
+          }
+        }
+        if (descEl) {
+          if (data.artworkDescription) {
+            descEl.textContent = data.artworkDescription;
+            descEl.hidden = false;
+          } else {
+            descEl.textContent = '';
+            descEl.hidden = true;
+          }
+        }
+      }
+    }
+  } catch (err) {
+    // Keep WordPress-editable default fallback content intact
+  }
+
+  if (resetLink) {
+    resetLink.addEventListener('click', () => {
+      try {
+        window.sessionStorage.removeItem(STORAGE_KEY);
+      } catch (err) {
+        // Ignore storage errors
+      }
+    });
+  }
+}
 
 function initSubmitPage() {
+  initSubmittedPage();
+
   const form = document.getElementById('ratelier-submit-form');
   if (!form) {
     return;
@@ -286,16 +403,45 @@ function initSubmitPage() {
       return;
     }
 
+    const now = new Date();
+    const dd = String(now.getDate()).padStart(2, '0');
+    const mm = String(now.getMonth() + 1).padStart(2, '0');
+    const yyyy = String(now.getFullYear());
+    const submittedDate = `${dd}.${mm}.${yyyy}`;
+    const excerpt =
+      artworkDescription && artworkDescription.length > 340
+        ? `${artworkDescription.slice(0, 337).trimEnd()}...`
+        : artworkDescription;
+
+    const submittedUrl = form.getAttribute('data-submitted-url');
+    if (submittedUrl) {
+      buildCompressedDataUrl(selectedFile, previewImage).then((imageDataUrl) => {
+        try {
+          window.sessionStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify({
+              imageDataUrl,
+              artistName,
+              artworkTitle,
+              artworkTag,
+              artworkDescription: excerpt,
+              submittedDate,
+            })
+          );
+        } catch (err) {
+          // If storage quota is unavailable, fall through to /submitted/
+        }
+        window.location.href = submittedUrl;
+      });
+      return;
+    }
+
     if (confirmImage) {
       confirmImage.src = previewUrl;
       confirmImage.alt = artworkTitle;
     }
     if (confirmDate) {
-      const now = new Date();
-      const dd = String(now.getDate()).padStart(2, '0');
-      const mm = String(now.getMonth() + 1).padStart(2, '0');
-      const yyyy = String(now.getFullYear());
-      confirmDate.textContent = `${dd}.${mm}.${yyyy}`;
+      confirmDate.textContent = submittedDate;
     }
     if (confirmTitle) {
       confirmTitle.textContent = artworkTitle;
@@ -313,11 +459,7 @@ function initSubmitPage() {
       }
     }
     if (confirmDescription) {
-      if (artworkDescription) {
-        const excerpt =
-          artworkDescription.length > 340
-            ? `${artworkDescription.slice(0, 337).trimEnd()}...`
-            : artworkDescription;
+      if (excerpt) {
         confirmDescription.textContent = excerpt;
         confirmDescription.hidden = false;
       } else {

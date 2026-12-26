@@ -31,6 +31,10 @@
 
   <div class="footer-bottom">
     <p>An academic design project for &ldquo;Web Design &amp; Development&rdquo; at FH JOANNEUM. Ratelier is a fictional studio, no actual bookings or payments are processed.</p>
+    <p style="margin-top: 0.75rem; display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap;">
+      <a href="<?php echo esc_url( home_url( '/legal-notice/' ) ); ?>" style="text-decoration: underline; text-underline-offset: 4px;">Legal Notice</a>
+      <a href="<?php echo esc_url( home_url( '/privacy-policy/' ) ); ?>" style="text-decoration: underline; text-underline-offset: 4px;">Privacy Policy</a>
+    </p>
   </div>
 </footer>
 

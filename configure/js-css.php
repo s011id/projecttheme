@@ -95,6 +95,21 @@ function projecttheme_preload_critical_assets(): void {
 	$layout = $first['layout'];
 
 	if ( 'submit_cover' === $layout ) {
+		$submit_page_id = function_exists( 'projecttheme_get_submit_page_id' ) ? projecttheme_get_submit_page_id() : 0;
+		$featured_id    = ( $submit_page_id > 0 && has_post_thumbnail( $submit_page_id ) ) ? (int) get_post_thumbnail_id( $submit_page_id ) : 0;
+		if ( $featured_id > 0 ) {
+			$img_url    = wp_get_attachment_image_url( $featured_id, 'full' );
+			$img_srcset = wp_get_attachment_image_srcset( $featured_id, 'full' );
+			if ( $img_url ) {
+				echo '<link rel="preload" href="' . esc_url( $img_url ) . '" as="image" fetchpriority="high"';
+				if ( $img_srcset ) {
+					echo ' imagesrcset="' . esc_attr( $img_srcset ) . '" imagesizes="100vw"';
+				}
+				echo '>' . "\n";
+			}
+			return;
+		}
+
 		$cover_path = $theme_path . '/assets/images/submit-cover.jpg';
 		if ( file_exists( $cover_path ) ) {
 			$cover_url = $theme_uri . '/assets/images/submit-cover.jpg?v=' . filemtime( $cover_path );

@@ -8,18 +8,62 @@
  */
 get_header();
 
-$theme_path       = get_template_directory();
-$theme_uri        = get_template_directory_uri();
+$theme_path = get_template_directory();
+$theme_uri  = get_template_directory_uri();
+$page_id    = function_exists('projecttheme_get_submit_page_id') ? projecttheme_get_submit_page_id() : 0;
+$defaults   = function_exists('projecttheme_submit_defaults') ? projecttheme_submit_defaults() : [
+  'cover_title'     => 'Ready to share your piece?',
+  'cover_subtitle'  => 'RATELIER. STUDIO CRITIQUE',
+  'cover_summary'   => 'Send a photo of your painting to get honest feedback on brushwork, values, and composition from our founders and fellow studio artists.',
+  'intro_statement' => 'Share your painting for studio critique from our founders and peers. Upload a clear photo of your work, add a few notes about what you are working on, and get honest feedback on your technique and composition.',
+  'intro_warning'   => 'Please note: this upload form is part of a student web design project at FH JOANNEUM. When you select and submit an image here, it is only previewed locally in your browser. No files, photos, or personal details are sent to a server or stored anywhere.',
+  'tags'            => "Oil Painting\nWatercolor\nChiaroscuro & Light\nLife Drawing & Anatomy\nOpen Atelier Study",
+  'demo_note'       => 'Academic demo for FH JOANNEUM. Submissions stay in your browser and are not sent to a server.',
+  'confirm_notice'  => 'This is an academic project for FH JOANNEUM. Your image preview and form entries stay local in your browser and are never uploaded or stored on a server.',
+];
+
+$get_submit_text = static function (string $key) use ($page_id, $defaults): string {
+  if ($page_id > 0) {
+    $val = trim((string) get_post_meta($page_id, '_ratelier_submit_' . $key, true));
+    if ($val !== '') {
+      return $val;
+    }
+  }
+  return (string) ($defaults[$key] ?? '');
+};
+
+$cover_title     = $get_submit_text('cover_title');
+$cover_subtitle  = $get_submit_text('cover_subtitle');
+$cover_summary   = $get_submit_text('cover_summary');
+$intro_warning   = $get_submit_text('intro_warning');
+$demo_note       = $get_submit_text('demo_note');
+$confirm_notice  = $get_submit_text('confirm_notice');
+
+$intro_statement = '';
+if ($page_id > 0) {
+  $meta_intro = trim((string) get_post_meta($page_id, '_ratelier_submit_intro_statement', true));
+  if ($meta_intro !== '') {
+    $intro_statement = $meta_intro;
+  } else {
+    $editor_text = trim(wp_strip_all_tags((string) get_post_field('post_content', $page_id)));
+    if ($editor_text !== '') {
+      $intro_statement = $editor_text;
+    }
+  }
+}
+if ($intro_statement === '') {
+  $intro_statement = (string) $defaults['intro_statement'];
+}
+
+$raw_tags = $get_submit_text('tags');
+$tags     = array_values(array_filter(array_map('trim', preg_split('/\r\n|\r|\n/', $raw_tags))));
+if (empty($tags)) {
+  $tags = ['Oil Painting', 'Watercolor', 'Chiaroscuro & Light', 'Life Drawing & Anatomy', 'Open Atelier Study'];
+}
+
+$featured_id      = ($page_id > 0 && has_post_thumbnail($page_id)) ? (int) get_post_thumbnail_id($page_id) : 0;
 $cover_path       = $theme_path . '/assets/images/submit-cover.jpg';
 $submit_cover_url = $theme_uri . '/assets/images/submit-cover.jpg' . (file_exists($cover_path) ? '?v=' . filemtime($cover_path) : '');
-
-$tags = [
-  'Oil Painting',
-  'Watercolor',
-  'Chiaroscuro & Light',
-  'Life Drawing & Anatomy',
-  'Open Atelier Study',
-];
 ?>
 <main id="main" class="site-main">
   <?php
@@ -30,21 +74,33 @@ $tags = [
   <section class="submit-cover" aria-labelledby="submit-page-title">
     <div class="submit-cover__hero">
       <div class="submit-cover__background" aria-hidden="true">
-        <img
-          class="submit-cover__image"
-          src="<?php echo esc_url($submit_cover_url); ?>"
-          alt=""
-          loading="eager"
-          decoding="sync"
-          fetchpriority="high"
-        >
+        <?php if ($featured_id > 0) : ?>
+          <?php
+          echo wp_get_attachment_image($featured_id, 'full', false, [
+            'class'         => 'submit-cover__image',
+            'alt'           => '',
+            'loading'       => 'eager',
+            'decoding'      => 'sync',
+            'fetchpriority' => 'high',
+          ]);
+          ?>
+        <?php else : ?>
+          <img
+            class="submit-cover__image"
+            src="<?php echo esc_url($submit_cover_url); ?>"
+            alt=""
+            loading="eager"
+            decoding="sync"
+            fetchpriority="high"
+          >
+        <?php endif; ?>
       </div>
 
       <div class="submit-cover__content cover-hero__content">
-        <h1 id="submit-page-title" class="submit-cover__title">Ready to share your piece?</h1>
+        <h1 id="submit-page-title" class="submit-cover__title"><?php echo nl2br(esc_html($cover_title)); ?></h1>
         <div class="cover-hero__meta">
-          <p class="cover-hero__subtitle">RATELIER. STUDIO CRITIQUE</p>
-          <p class="cover-hero__summary">Send a photo of your painting to get honest feedback on brushwork, values, and composition from our founders and fellow studio artists.</p>
+          <p class="cover-hero__subtitle"><?php echo esc_html($cover_subtitle); ?></p>
+          <p class="cover-hero__summary"><?php echo esc_html($cover_summary); ?></p>
         </div>
       </div>
     </div>
@@ -52,15 +108,15 @@ $tags = [
 
   <section class="submit-intro" aria-label="<?php esc_attr_e('Submission guidelines', 'projecttheme'); ?>">
     <div class="submit-intro__inner">
-      <p class="submit-intro__statement">Share your painting for studio critique from our founders and peers. Upload a clear photo of your work, add a few notes about what you are working on, and get honest feedback on your technique and composition.</p>
-      <p class="submit-intro__disclaimer">Please note: this upload form is part of a student web design project at FH JOANNEUM. When you select and submit an image here, it is only previewed locally in your browser. No files, photos, or personal details are sent to a server or stored anywhere.</p>
+      <p class="submit-intro__statement"><?php echo nl2br(esc_html($intro_statement)); ?></p>
+      <p class="submit-intro__disclaimer"><?php echo nl2br(esc_html($intro_warning)); ?></p>
     </div>
   </section>
 
   <section class="submit-page" aria-label="<?php esc_attr_e('Artwork submission form', 'projecttheme'); ?>">
     <div class="submit-page__inner">
       <div id="ratelier-submit-stage" class="submit-page__stage">
-        <form id="ratelier-submit-form" class="submit-page__form" novalidate>
+        <form id="ratelier-submit-form" class="submit-page__form" data-submitted-url="<?php echo esc_url(home_url('/submitted/')); ?>" novalidate>
           <div class="submit-page__grid">
             <div class="submit-page__upload">
               <input
@@ -175,7 +231,7 @@ $tags = [
 
               <div class="submit-form__actions">
                 <button type="submit" class="submit-form__cta">Submit Artwork</button>
-                <p class="submit-form__demo-note">Academic demo for FH JOANNEUM. Submissions stay in your browser and are not sent to a server.</p>
+                <p class="submit-form__demo-note"><?php echo esc_html($demo_note); ?></p>
               </div>
             </div>
           </div>
@@ -229,7 +285,7 @@ $tags = [
               <button type="button" id="submit-reset-btn" class="submit-confirmation__reset">
                 Submit another piece
               </button>
-              <p class="submit-confirmation__notice">This is an academic project for FH JOANNEUM. Your image preview and form entries stay local in your browser and are never uploaded or stored on a server.</p>
+              <p class="submit-confirmation__notice"><?php echo esc_html($confirm_notice); ?></p>
             </div>
           </div>
         </div>

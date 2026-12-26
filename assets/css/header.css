@@ -124,7 +124,7 @@ header.site-header.is-menu-open .site-logo {
   }
 
   /* Default non-ACF / fallback pages clear the fixed desktop header */
-  body:not(:has(#main > .main_pages_desktop)):not(:has(#main > .home_desktop)):not(:has(#main > .workshops)):not(:has(#main > .open_atelier)):not(:has(#main > .about)):not(:has(#main > .sign_in)):not(:has(#main > .submit-cover)) #main {
+  body:not(:has(#main > .main_pages_desktop)):not(:has(#main > .home_desktop)):not(:has(#main > .workshops)):not(:has(#main > .open_atelier)):not(:has(#main > .about)):not(:has(#main > .sign_in)):not(:has(#main > .submit-cover)):not(:has(#main > .submitted-page)) #main {
     padding-top: var(--site-header-height-desktop);
   }
 }
@@ -173,7 +173,7 @@ header.site-header.is-menu-open .site-logo {
   }
 
   /* Default non-ACF / fallback pages clear the fixed mobile header */
-  body:not(:has(#main > .main_pages_desktop)):not(:has(#main > .home_desktop)):not(:has(#main > .workshops)):not(:has(#main > .open_atelier)):not(:has(#main > .about)):not(:has(#main > .sign_in)):not(:has(#main > .submit-cover)) #main {
+  body:not(:has(#main > .main_pages_desktop)):not(:has(#main > .home_desktop)):not(:has(#main > .workshops)):not(:has(#main > .open_atelier)):not(:has(#main > .about)):not(:has(#main > .sign_in)):not(:has(#main > .submit-cover)):not(:has(#main > .submitted-page)) #main {
     padding-top: var(--site-header-height-mobile);
   }
 }
