@@ -65,7 +65,7 @@ if (!is_array($steps) || !$steps) {
         <li class="the-process__step">
           <h3 class="the-process__step-title">
             <span class="the-process__step-number" aria-hidden="true"><?php echo esc_html(sprintf('%02d', $step_number)); ?></span>
-            <span class="the-process__step-divider" aria-hidden="true">|</span>
+            <span class="the-process__step-divider" aria-hidden="true"></span>
             <span><?php echo esc_html($step_title); ?></span>
           </h3>
           <?php if ($step_description) : ?>

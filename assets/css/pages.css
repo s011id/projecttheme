@@ -1900,7 +1900,7 @@
 }
 
 .the-process__step-title {
-  align-items: baseline;
+  align-items: center;
   color: #141414;
   display: flex;
   flex-wrap: wrap;
@@ -1918,7 +1918,12 @@
 }
 
 .the-process__step-divider {
-  color: rgba(20, 20, 20, 0.3);
+  align-self: center;
+  background-color: rgba(20, 20, 20, 0.35);
+  display: inline-block;
+  flex: 0 0 1px;
+  height: 0.72em;
+  width: 1px;
 }
 
 .the-process__step-description {
@@ -2055,7 +2060,7 @@
 }
 
 .tiers__item-meta {
-  align-items: baseline;
+  align-items: center;
   display: inline-flex;
   gap: 0.5rem;
   white-space: nowrap;
@@ -2067,8 +2072,12 @@
 }
 
 .tiers__item-divider {
-  color: rgba(20, 20, 20, 0.3);
-  white-space: nowrap;
+  align-self: center;
+  background-color: rgba(20, 20, 20, 0.35);
+  display: inline-block;
+  flex: 0 0 1px;
+  height: 0.72em;
+  width: 1px;
 }
 
 .tiers__item-description {

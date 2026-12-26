@@ -119,12 +119,14 @@ $submit_cover_url = $theme_uri . '/assets/images/submit-cover.jpg' . (file_exist
         <form id="ratelier-submit-form" class="submit-page__form" data-submitted-url="<?php echo esc_url(home_url('/submitted/')); ?>" novalidate>
           <div class="submit-page__grid">
             <div class="submit-page__upload">
+              <label for="submit-artwork-file" class="visually-hidden">Upload artwork image</label>
               <input
                 type="file"
                 id="submit-artwork-file"
                 name="artwork"
                 class="submit-page__file-input"
                 accept="image/jpeg,image/png,image/webp,image/*"
+                aria-label="Upload artwork image"
                 aria-describedby="submit-upload-hint submit-upload-error"
               >
 
@@ -237,59 +239,6 @@ $submit_cover_url = $theme_uri . '/assets/images/submit-cover.jpg' . (file_exist
           </div>
         </form>
       </div>
-
-      <section
-        id="ratelier-submit-confirmation"
-        class="submit-confirmation"
-        aria-labelledby="confirm-artwork-title"
-        aria-live="polite"
-        tabindex="-1"
-        hidden
-      >
-        <div class="submit-confirmation__spread">
-          <figure class="submit-confirmation__plate">
-            <div class="submit-confirmation__mat">
-              <img
-                id="confirm-preview-image"
-                class="submit-confirmation__image"
-                alt=""
-              >
-            </div>
-            <figcaption class="submit-confirmation__caption">
-              <span class="submit-confirmation__caption-label">Submission received</span>
-              <span id="confirm-submitted-date" class="submit-confirmation__caption-date"></span>
-            </figcaption>
-          </figure>
-
-          <div class="submit-confirmation__details">
-            <h2 id="confirm-artwork-title" class="submit-confirmation__title"></h2>
-
-            <dl class="submit-confirmation__ledger">
-              <div class="submit-confirmation__row">
-                <dt>Artist</dt>
-                <dd id="confirm-artist-name"></dd>
-              </div>
-              <div id="confirm-tag-row" class="submit-confirmation__row">
-                <dt>Medium</dt>
-                <dd id="confirm-artwork-tag"></dd>
-              </div>
-              <div class="submit-confirmation__row">
-                <dt>Status</dt>
-                <dd>Received for critique</dd>
-              </div>
-            </dl>
-
-            <p id="confirm-artwork-description" class="submit-confirmation__description" hidden></p>
-
-            <div class="submit-confirmation__actions">
-              <button type="button" id="submit-reset-btn" class="submit-confirmation__reset">
-                Submit another piece
-              </button>
-              <p class="submit-confirmation__notice"><?php echo esc_html($confirm_notice); ?></p>
-            </div>
-          </div>
-        </div>
-      </section>
     </div>
   </section>
 </main>

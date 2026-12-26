@@ -106,7 +106,7 @@ $sign_in_url = $sign_in_page ? get_permalink($sign_in_page) : home_url('/sign-in
               <?php endif; ?>
               <?php if (!empty($tier['tier_price'])) : ?>
                 <span class="tiers__item-meta">
-                  <span class="tiers__item-divider" aria-hidden="true">|</span>
+                  <span class="tiers__item-divider" aria-hidden="true"></span>
                   <span class="tiers__item-price"><?php echo esc_html($tier['tier_price']); ?></span>
                 </span>
               <?php endif; ?>
