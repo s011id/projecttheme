@@ -129,6 +129,23 @@ header.site-header.is-menu-open .site-logo {
   }
 }
 
+/* Tablet Header (768px - 1023px) — unified tablet editorial rail */
+@media (min-width: 768px) and (max-width: 1023px) {
+  :root {
+    --tablet-gutter: clamp(2.5rem, 6.2vw, 3.75rem);
+    --tablet-max: 880px;
+  }
+
+  header,
+  header.site-header {
+    padding: 1rem var(--tablet-gutter);
+  }
+
+  header.site-header .site-logo {
+    width: clamp(88px, 11vw, 104px);
+  }
+}
+
 /* Mobile Header (<= 767px) — constant geometry across ALL pages & scroll states */
 @media (max-width: 767px) {
   header,

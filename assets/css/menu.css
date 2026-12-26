@@ -76,6 +76,17 @@
   gap: 20px;
 }
 
+/* Tablet Nav (768px - 1023px) — single-row 5-item nav flush with tablet rail */
+@media (min-width: 768px) and (max-width: 1023px) {
+  #site-navigation .main-menu {
+    gap: clamp(0.85rem, 2.2vw, 1.5rem);
+  }
+
+  #site-navigation .main-menu li a {
+    font-size: clamp(0.9375rem, 1.45vw, 1rem);
+  }
+}
+
 /* Mobile Toggle, Aesthetic X & Dropdown Drawer (176:1084 / 176:1341) */
 @media (max-width: 767px) {
   #site-navigation {

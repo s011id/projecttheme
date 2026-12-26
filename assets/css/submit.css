@@ -739,15 +739,43 @@
   max-width: 44ch;
 }
 
-/* Tablet / Single-Column Breakpoint (<= 899px) */
-@media (max-width: 899px) {
+/* Tablet (768px - 1023px) — unified tablet rail + crisp 2-column form & spread */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .submit-cover__content {
+    padding: calc(var(--site-header-height-desktop) + clamp(3rem, 7svh, 5rem)) var(--tablet-gutter, clamp(2.5rem, 6.2vw, 3.75rem)) clamp(4rem, 7svh, 5.5rem);
+  }
+
+  .submit-cover__title {
+    font-size: clamp(2.75rem, 6.2vw, 4.25rem);
+  }
+
+  .submit-intro {
+    padding-inline: var(--tablet-gutter, clamp(2.5rem, 6.2vw, 3.75rem));
+  }
+
+  .submit-intro__inner {
+    max-width: var(--tablet-max, 880px);
+  }
+
+  .submit-intro__statement {
+    font-size: clamp(1.625rem, 3.2vw, 2.125rem);
+  }
+
+  .submit-page {
+    padding: clamp(2.75rem, 5.5svh, 4.5rem) var(--tablet-gutter, clamp(2.5rem, 6.2vw, 3.75rem)) clamp(4rem, 8svh, 6.5rem);
+  }
+
+  .submit-page__inner {
+    max-width: var(--tablet-max, 880px);
+  }
+
   .submit-page__grid,
   .submit-confirmation__spread {
     align-items: start;
-    gap: 2.5rem;
-    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2rem, 4vw, 3rem);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     margin-inline: auto;
-    max-width: 600px;
+    max-width: var(--tablet-max, 880px);
   }
 
   .submit-confirmation__details {
@@ -757,6 +785,15 @@
 
 /* Mobile (<= 767px) */
 @media (max-width: 767px) {
+  .submit-page__grid,
+  .submit-confirmation__spread {
+    align-items: start;
+    gap: 2.5rem;
+    grid-template-columns: minmax(0, 1fr);
+    margin-inline: auto;
+    max-width: 600px;
+  }
+
   .submit-cover {
     height: calc(100vh - var(--wp-admin-bar-height));
     height: calc(100svh - var(--wp-admin-bar-height));

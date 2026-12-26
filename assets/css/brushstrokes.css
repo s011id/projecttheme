@@ -218,10 +218,10 @@ section.has-brush-layer > :not(.ratelier-brush-layer) {
 }
 
 /* ============================================================================
- * B. TABLET (768px - 991px)
- * Pulled slightly outward so stacked tablet typography stays crystal-clear
+ * B. TABLET (768px - 1023px)
+ * Pulled slightly outward so tablet typography stays crystal-clear across the full band
  * ========================================================================= */
-@media (min-width: 768px) and (max-width: 991px) {
+@media (min-width: 768px) and (max-width: 1023px) {
   .ratelier-page-brush-canvas--home .ratelier-monumental--maxina {
     top: 17%;
     left: -9%;

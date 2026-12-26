@@ -409,6 +409,26 @@ body.landing-body {
   margin: 0.35rem 0 0;
 }
 
+/* Tablet (768px - 1023px) — readable midpoint scale fitting 5 rows cleanly inside 100svh */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .landing__hero {
+    padding: clamp(1.5rem, 4.2svh, 2.75rem) clamp(2.5rem, 6.2vw, 3.75rem) clamp(1rem, 2.5svh, 1.75rem);
+  }
+
+  .landing__main {
+    padding-bottom: clamp(1.75rem, 4.2svh, 3rem);
+  }
+
+  .landing__rows {
+    gap: clamp(0.45rem, 1.1svh, 0.85rem);
+  }
+
+  .landing__row {
+    font-size: clamp(3.5rem, 7.6vw, 4.75rem);
+    line-height: 1.24;
+  }
+}
+
 /* Mobile (<= 767px) */
 @media (max-width: 767px) {
   .landing__hero {
